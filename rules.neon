@@ -23,6 +23,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullDefaultValue.enabled%
+	Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule:
+		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule:
 		phpstan.rules.rule: %ergebnis.noAssignByReference.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoCompactRule:
@@ -51,6 +53,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.finalInAbstractClass.enabled%
 	Ergebnis\PHPStan\Rules\Methods\InvokeParentHookMethodRule:
 		phpstan.rules.rule: %ergebnis.invokeParentHookMethod.enabled%
+	Ergebnis\PHPStan\Rules\Methods\NoAccessToStaticMethodViaInstanceRule:
+		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
 	Ergebnis\PHPStan\Rules\Methods\NoConstructorParameterWithDefaultValueRule:
 		phpstan.rules.rule: %ergebnis.noConstructorParameterWithDefaultValue.enabled%
 	Ergebnis\PHPStan\Rules\Methods\NoNullableReturnTypeDeclarationRule:
@@ -67,6 +71,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noReturnByReference.enabled%
 	Ergebnis\PHPStan\Rules\Methods\PrivateInFinalClassRule:
 		phpstan.rules.rule: %ergebnis.privateInFinalClass.enabled%
+	Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule:
+		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
 	Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule:
@@ -90,6 +96,8 @@ parameters:
 		invokeParentHookMethod:
 			enabled: %ergebnis.allRules%
 			hookMethods: []
+		noAccessToStaticMemberViaInstance:
+			enabled: %ergebnis.allRules%
 		noAssignByReference:
 			enabled: %ergebnis.allRules%
 		noCompact:
@@ -155,6 +163,9 @@ parametersSchema:
 				invocation: anyOf("any", "first", "last"),
 				methodName: string(),
 			]))
+		])
+		noAccessToStaticMemberViaInstance: structure([
+			enabled: bool(),
 		])
 		noAssignByReference: structure([
 			enabled: bool(),
@@ -262,6 +273,9 @@ services:
 		class: Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule
 
 	-
+		class: Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule
+
+	-
 		class: Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule
 
 	-
@@ -308,6 +322,9 @@ services:
 			hookMethods: %ergebnis.invokeParentHookMethod.hookMethods%
 
 	-
+		class: Ergebnis\PHPStan\Rules\Methods\NoAccessToStaticMethodViaInstanceRule
+
+	-
 		class: Ergebnis\PHPStan\Rules\Methods\NoConstructorParameterWithDefaultValueRule
 
 	-
@@ -333,6 +350,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Methods\PrivateInFinalClassRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule

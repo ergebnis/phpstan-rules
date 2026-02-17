@@ -49,6 +49,13 @@ final class ErrorIdentifierTest extends Framework\TestCase
         self::assertSame('ergebnis.invokeParentHookMethod', $errorIdentifier->toString());
     }
 
+    public function testNoAccessToStaticMemberViaInstanceReturnsErrorIdentifier(): void
+    {
+        $errorIdentifier = ErrorIdentifier::noAccessToStaticMemberViaInstance();
+
+        self::assertSame('ergebnis.noAccessToStaticMemberViaInstance', $errorIdentifier->toString());
+    }
+
     public function testNoAssignByReferenceReturnsErrorIdentifier(): void
     {
         $errorIdentifier = ErrorIdentifier::noAssignByReference();
