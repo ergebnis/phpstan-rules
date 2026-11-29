@@ -39,7 +39,7 @@
     "phpstan/extension-installer": "^1.4.3",
     "phpstan/phpstan-deprecation-rules": "^2.0.6",
     "phpstan/phpstan-phpunit": "^2.1.4",
-    "phpstan/phpstan-strict-rules": "^2.1.1",
+    "phpstan/phpstan-strict-rules": "^2.1.2",
     "phpunit/phpunit": "^9.6.33",
     "psr/container": "^2.0.2",
     "symfony/finder": "^5.4.45",
