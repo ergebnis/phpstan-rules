@@ -74,13 +74,13 @@ final class HasContentTest extends Framework\TestCase
     public static function provideValue(): iterable
     {
         $values = [
-            'maybe',
-            'no',
-            'yes',
+            'maybe' => 'maybe',
+            'no' => 'no',
+            'yes' => 'yes',
         ];
 
-        foreach ($values as $value) {
-            yield $value => [
+        foreach ($values as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
