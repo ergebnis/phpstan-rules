@@ -81,14 +81,14 @@ final class InvocationTest extends Framework\TestCase
     public static function provideValue(): iterable
     {
         $values = [
-            'any',
-            'first',
-            'last',
-            'never',
+            'any' => 'any',
+            'first' => 'first',
+            'last' => 'last',
+            'never' => 'never',
         ];
 
-        foreach ($values as $value) {
-            yield $value => [
+        foreach ($values as $key => $value) {
+            yield $key => [
                 $value,
             ];
         }
