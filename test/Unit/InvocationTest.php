@@ -103,13 +103,44 @@ final class InvocationTest extends Framework\TestCase
     }
 
     /**
-     * @dataProvider provideValue
+     * @dataProvider provideSameInvocations
      */
-    public function testEqualsReturnsTrueWhenValueIsSame(string $value): void
-    {
-        $one = Invocation::fromString($value);
-        $two = Invocation::fromString($value);
-
+    public function testEqualsReturnsTrueWhenValueIsSame(
+        Invocation $one,
+        Invocation $two
+    ): void {
         self::assertTrue($one->equals($two));
+    }
+
+    /**
+     * @return \Generator<string, array{0: Invocation, 1: Invocation}>
+     */
+    public static function provideSameInvocations(): iterable
+    {
+        $values = [
+            'any' => [
+                Invocation::any(),
+                Invocation::any(),
+            ],
+            'first' => [
+                Invocation::first(),
+                Invocation::first(),
+            ],
+            'last' => [
+                Invocation::last(),
+                Invocation::last(),
+            ],
+            'never' => [
+                Invocation::never(),
+                Invocation::never(),
+            ],
+        ];
+
+        foreach ($values as $key => [$one, $two]) {
+            yield $key => [
+                $one,
+                $two,
+            ];
+        }
     }
 }
