@@ -85,7 +85,7 @@ parameters:
 			path: src/Methods/InvokeParentHookMethodRule.php
 
 		-
-			message: '#^Method Ergebnis\\PHPStan\\Rules\\Methods\\NoParameterWithContainerTypeDeclarationRule\:\:processNode\(\) should return list\<PHPStan\\Rules\\IdentifierRuleError\> but returns list\.$#'
+			message: '#^Method Ergebnis\\PHPStan\\Rules\\Methods\\NoParameterWithContainerTypeDeclarationRule\:\:processNode\(\) should return list\<PHPStan\\Rules\\IdentifierRuleError\> but returns list\<PHPStan\\Rules\\RuleError\>\.$#'
 			identifier: return.type
 			count: 1
 			path: src/Methods/NoParameterWithContainerTypeDeclarationRule.php
