@@ -27,6 +27,7 @@
     "PhpParser\\Node\\Expr\\PropertyFetch",
     "PhpParser\\Node\\Expr\\StaticCall",
     "PhpParser\\Node\\Expr\\StaticPropertyFetch",
+    "PhpParser\\Node\\Expr\\Ternary",
     "PhpParser\\Node\\Expr\\Variable",
     "PhpParser\\Node\\Identifier",
     "PhpParser\\Node\\Name",
