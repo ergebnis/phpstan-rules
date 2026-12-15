@@ -53,6 +53,71 @@ final class NoAssignByReferenceRuleTest extends Testing\RuleTestCase
                     11,
                     $this->errorTip(),
                 ],
+                [
+                    'Iterating by reference should not be used.',
+                    20,
+                    $this->errorTip(),
+                ],
+                [
+                    'Importing a variable into a closure by reference should not be used.',
+                    28,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    36,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    41,
+                    $this->errorTip(),
+                ],
+                [
+                    'Assign by reference should not be used.',
+                    47,
+                    $this->errorTip(),
+                ],
+                [
+                    'Assign by reference should not be used.',
+                    49,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    51,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    53,
+                    $this->errorTip(),
+                ],
+                [
+                    'Importing a variable into a closure by reference should not be used.',
+                    56,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    63,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    66,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    69,
+                    $this->errorTip(),
+                ],
+                [
+                    'Array item by reference should not be used.',
+                    71,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
