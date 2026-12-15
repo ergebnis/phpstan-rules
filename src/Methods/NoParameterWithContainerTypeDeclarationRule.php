@@ -167,54 +167,22 @@ final class NoParameterWithContainerTypeDeclarationRule implements
         return \array_values(\array_reduce(
             $node->params,
             function (array $errors, Node\Param $node) use ($scope, $containingClass, $methodName): array {
-                $type = $node->type;
-
-                if (!$type instanceof Node\Name) {
-                    return $errors;
-                }
-
                 /** @var Node\Expr\Variable $variable */
                 $variable = $node->var;
 
                 /** @var string $parameterName */
                 $parameterName = $variable->name;
 
-                $classNameUsedInTypeDeclaration = $scope->resolveName($type);
+                foreach (self::namesIn($node->type) as $name) {
+                    $classNameUsedInTypeDeclaration = $scope->resolveName($name);
 
-                if (!$this->reflectionProvider->hasClass($classNameUsedInTypeDeclaration)) {
-                    return $errors;
-                }
-
-                $classUsedInTypeDeclaration = $this->reflectionProvider->getClass($classNameUsedInTypeDeclaration);
-
-                if ($classUsedInTypeDeclaration->isInterface()) {
-                    foreach ($this->interfacesImplementedByContainers as $interfaceImplementedByContainer) {
-                        if ($classUsedInTypeDeclaration->getName() === $interfaceImplementedByContainer) {
-                            $errors[] = $this->createError(
-                                $containingClass,
-                                $methodName,
-                                $parameterName,
-                                $classUsedInTypeDeclaration,
-                            );
-
-                            return $errors;
-                        }
-
-                        if ($classUsedInTypeDeclaration->getNativeReflection()->isSubclassOf($interfaceImplementedByContainer)) {
-                            $errors[] = $this->createError(
-                                $containingClass,
-                                $methodName,
-                                $parameterName,
-                                $classUsedInTypeDeclaration,
-                            );
-
-                            return $errors;
-                        }
+                    if (!$this->reflectionProvider->hasClass($classNameUsedInTypeDeclaration)) {
+                        continue;
                     }
-                }
 
-                foreach ($this->interfacesImplementedByContainers as $interfaceImplementedByContainer) {
-                    if ($classUsedInTypeDeclaration->getNativeReflection()->implementsInterface($interfaceImplementedByContainer)) {
+                    $classUsedInTypeDeclaration = $this->reflectionProvider->getClass($classNameUsedInTypeDeclaration);
+
+                    if ($this->isContainer($classUsedInTypeDeclaration)) {
                         $errors[] = $this->createError(
                             $containingClass,
                             $methodName,
@@ -230,6 +198,63 @@ final class NoParameterWithContainerTypeDeclarationRule implements
             },
             [],
         ));
+    }
+
+    /**
+     * @param null|Node\ComplexType|Node\Identifier|Node\Name $typeDeclaration
+     *
+     * @return list<Node\Name>
+     */
+    private static function namesIn($typeDeclaration): array
+    {
+        if ($typeDeclaration instanceof Node\Name) {
+            return [
+                $typeDeclaration,
+            ];
+        }
+
+        if ($typeDeclaration instanceof Node\NullableType) {
+            return self::namesIn($typeDeclaration->type);
+        }
+
+        if (
+            $typeDeclaration instanceof Node\UnionType
+            || $typeDeclaration instanceof Node\IntersectionType
+        ) {
+            $names = [];
+
+            foreach ($typeDeclaration->types as $type) {
+                $names = \array_merge(
+                    $names,
+                    self::namesIn($type),
+                );
+            }
+
+            return $names;
+        }
+
+        return [];
+    }
+
+    private function isContainer(Reflection\ClassReflection $classUsedInTypeDeclaration): bool
+    {
+        foreach ($this->interfacesImplementedByContainers as $interfaceImplementedByContainer) {
+            if ($classUsedInTypeDeclaration->isInterface()) {
+                if ($classUsedInTypeDeclaration->getName() === $interfaceImplementedByContainer) {
+                    return true;
+                }
+
+                if ($classUsedInTypeDeclaration->getNativeReflection()->isSubclassOf($interfaceImplementedByContainer)) {
+                    return true;
+                }
+            }
+
+            if ($classUsedInTypeDeclaration->getNativeReflection()->implementsInterface($interfaceImplementedByContainer)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function createError(

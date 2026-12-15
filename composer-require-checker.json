@@ -31,6 +31,7 @@
     "PhpParser\\Node\\Expr\\Ternary",
     "PhpParser\\Node\\Expr\\Variable",
     "PhpParser\\Node\\Identifier",
+    "PhpParser\\Node\\IntersectionType",
     "PhpParser\\Node\\Name",
     "PhpParser\\Node\\Name\\FullyQualified",
     "PhpParser\\Node\\NullableType",
