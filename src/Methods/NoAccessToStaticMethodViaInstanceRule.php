@@ -102,7 +102,9 @@ final class NoAccessToStaticMethodViaInstanceRule implements
             return [];
         }
 
-        $classNames = Type\TypeCombinator::removeNull($scope->getType($node->class))->getObjectClassNames();
+        $type = Type\TypeCombinator::removeNull($scope->getType($node->class));
+
+        $classNames = $type->getObjectClassNames();
 
         if ([] === $classNames) {
             return [];
@@ -112,7 +114,7 @@ final class NoAccessToStaticMethodViaInstanceRule implements
             !$node->class instanceof Node\Expr\Variable
             || 'this' !== $node->class->name
         ) {
-            if ($this->isAnonymousClass(...$classNames)) {
+            if (self::containsAnonymousClass(...$type->getObjectClassReflections())) {
                 return [];
             }
         }
@@ -137,13 +139,10 @@ final class NoAccessToStaticMethodViaInstanceRule implements
         ];
     }
 
-    private function isAnonymousClass(string ...$classNames): bool
+    private static function containsAnonymousClass(Reflection\ClassReflection ...$classReflections): bool
     {
-        foreach ($classNames as $className) {
-            if (
-                $this->reflectionProvider->hasClass($className)
-                && $this->reflectionProvider->getClass($className)->isAnonymous()
-            ) {
+        foreach ($classReflections as $classReflection) {
+            if ($classReflection->isAnonymous()) {
                 return true;
             }
         }
