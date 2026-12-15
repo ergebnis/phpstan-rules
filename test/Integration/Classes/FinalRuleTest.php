@@ -138,6 +138,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                     7,
                     $this->errorTip(),
                 ],
+                [
+                    \sprintf(
+                        'Class %s is not final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
@@ -220,6 +228,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                         Test\Fixture\Classes\FinalRule\ExampleClass::class,
                     ),
                     7,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
                     $this->errorTip(),
                 ],
             ],
@@ -306,6 +322,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                         Test\Fixture\Classes\FinalRule\ClassWithoutOrmEntityAnnotationInMultilineDocBlock::class,
                     ),
                     12,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is not final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
                     $this->errorTip(),
                 ],
             ],
@@ -479,6 +503,54 @@ final class FinalRuleTest extends Testing\RuleTestCase
                         Test\Fixture\Classes\FinalRule\ClassWithoutOrmEntityAnnotationInMultilineDocBlock::class,
                     ),
                     12,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithMappedSuperclassAttribute::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithDoctrineOrmMappingEntityAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithDoctrineOrmMappingMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityAnnotationWithArgumentsInMultilineDocBlock::class,
+                    ),
+                    10,
                     $this->errorTip(),
                 ],
             ],

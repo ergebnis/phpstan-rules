@@ -428,6 +428,22 @@ final class FinalInAbstractClassRuleTest extends Testing\RuleTestCase
                     12,
                     $this->errorTip(),
                 ],
+                [
+                    \sprintf(
+                        'Method %s::method() is not final, but since the containing class is abstract, it should be.',
+                        Test\Fixture\Methods\FinalInAbstractClassRule\AbstractClassWithPublicMethodAndMappedSuperclassAttribute::class,
+                    ),
+                    12,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() is not final, but since the containing class is abstract, it should be.',
+                        Test\Fixture\Methods\FinalInAbstractClassRule\AbstractClassWithPublicMethodAndOrmMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    12,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
