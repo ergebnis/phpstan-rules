@@ -308,7 +308,7 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Constructor of %s is invoked with named argument for parameter $bar.',
-                        Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass::class,
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
                     ),
                     11,
                     $this->errorTip(),
@@ -316,7 +316,7 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Constructor of %s is invoked with named argument for parameter $bar.',
-                        Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass::class,
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
                     ),
                     13,
                     $this->errorTip(),
@@ -332,7 +332,7 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Method %s::create() is invoked with named argument for parameter $bar.',
-                        Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass::class,
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
                     ),
                     17,
                     $this->errorTip(),
@@ -340,7 +340,7 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Method %s::create() is invoked with named argument for parameter $bar.',
-                        Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass::class,
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
                     ),
                     19,
                     $this->errorTip(),
