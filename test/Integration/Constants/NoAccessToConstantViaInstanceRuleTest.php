@@ -89,6 +89,6 @@ final class NoAccessToConstantViaInstanceRuleTest extends Testing\RuleTestCase
 
     protected function getRule(): Rules\Rule
     {
-        return new Constants\NoAccessToConstantViaInstanceRule(self::createReflectionProvider());
+        return new Constants\NoAccessToConstantViaInstanceRule();
     }
 }

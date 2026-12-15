@@ -89,6 +89,6 @@ final class NoAccessToStaticPropertyViaInstanceRuleTest extends Testing\RuleTest
 
     protected function getRule(): Rules\Rule
     {
-        return new Properties\NoAccessToStaticPropertyViaInstanceRule(self::createReflectionProvider());
+        return new Properties\NoAccessToStaticPropertyViaInstanceRule();
     }
 }

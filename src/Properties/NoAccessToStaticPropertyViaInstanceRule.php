@@ -28,13 +28,10 @@ final class NoAccessToStaticPropertyViaInstanceRule implements
     Documentation\HasRuleDefinition,
     Rules\Rule
 {
-    private Reflection\ReflectionProvider $reflectionProvider;
     private Documentation\RuleDefinition $ruleDefinition;
 
-    public function __construct(Reflection\ReflectionProvider $reflectionProvider)
+    public function __construct()
     {
-        $this->reflectionProvider = $reflectionProvider;
-
         $this->ruleDefinition = Documentation\RuleDefinition::create(
             Documentation\ConfigurationKey::fromString('noAccessToStaticMemberViaInstance'),
             Documentation\Description::fromString('This rule reports an error when a static property is accessed via an instance, for example `$foo::$bar`, instead of via a class name, for example `Foo::$bar`, `self::$bar`, `static::$bar`, or `parent::$bar`.'),
@@ -96,9 +93,9 @@ final class NoAccessToStaticPropertyViaInstanceRule implements
             return [];
         }
 
-        $classNames = Type\TypeCombinator::removeNull($scope->getType($node->class))->getObjectClassNames();
+        $type = Type\TypeCombinator::removeNull($scope->getType($node->class));
 
-        if ([] === $classNames) {
+        if ([] === $type->getObjectClassNames()) {
             return [];
         }
 
@@ -106,7 +103,7 @@ final class NoAccessToStaticPropertyViaInstanceRule implements
             !$node->class instanceof Node\Expr\Variable
             || 'this' !== $node->class->name
         ) {
-            if ($this->isAnonymousClass(...$classNames)) {
+            if (self::containsAnonymousClass(...$type->getObjectClassReflections())) {
                 return [];
             }
         }
@@ -124,13 +121,10 @@ final class NoAccessToStaticPropertyViaInstanceRule implements
         ];
     }
 
-    private function isAnonymousClass(string ...$classNames): bool
+    private static function containsAnonymousClass(Reflection\ClassReflection ...$classReflections): bool
     {
-        foreach ($classNames as $className) {
-            if (
-                $this->reflectionProvider->hasClass($className)
-                && $this->reflectionProvider->getClass($className)->isAnonymous()
-            ) {
+        foreach ($classReflections as $classReflection) {
+            if ($classReflection->isAnonymous()) {
                 return true;
             }
         }

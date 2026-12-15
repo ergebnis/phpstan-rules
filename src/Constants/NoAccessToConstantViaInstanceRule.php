@@ -28,13 +28,10 @@ final class NoAccessToConstantViaInstanceRule implements
     Documentation\HasRuleDefinition,
     Rules\Rule
 {
-    private Reflection\ReflectionProvider $reflectionProvider;
     private Documentation\RuleDefinition $ruleDefinition;
 
-    public function __construct(Reflection\ReflectionProvider $reflectionProvider)
+    public function __construct()
     {
-        $this->reflectionProvider = $reflectionProvider;
-
         $this->ruleDefinition = Documentation\RuleDefinition::create(
             Documentation\ConfigurationKey::fromString('noAccessToStaticMemberViaInstance'),
             Documentation\Description::fromString('This rule reports an error when a class constant is accessed via an instance, for example `$foo::BAR`, instead of via a class name, for example `Foo::BAR`, `self::BAR`, `static::BAR`, or `parent::BAR`. It does not report `$foo::class`, which returns the name of the class of an object.'),
@@ -100,9 +97,9 @@ final class NoAccessToConstantViaInstanceRule implements
             return [];
         }
 
-        $classNames = Type\TypeCombinator::removeNull($scope->getType($node->class))->getObjectClassNames();
+        $type = Type\TypeCombinator::removeNull($scope->getType($node->class));
 
-        if ([] === $classNames) {
+        if ([] === $type->getObjectClassNames()) {
             return [];
         }
 
@@ -110,7 +107,7 @@ final class NoAccessToConstantViaInstanceRule implements
             !$node->class instanceof Node\Expr\Variable
             || 'this' !== $node->class->name
         ) {
-            if ($this->isAnonymousClass(...$classNames)) {
+            if (self::containsAnonymousClass(...$type->getObjectClassReflections())) {
                 return [];
             }
         }
@@ -128,13 +125,10 @@ final class NoAccessToConstantViaInstanceRule implements
         ];
     }
 
-    private function isAnonymousClass(string ...$classNames): bool
+    private static function containsAnonymousClass(Reflection\ClassReflection ...$classReflections): bool
     {
-        foreach ($classNames as $className) {
-            if (
-                $this->reflectionProvider->hasClass($className)
-                && $this->reflectionProvider->getClass($className)->isAnonymous()
-            ) {
+        foreach ($classReflections as $classReflection) {
+            if ($classReflection->isAnonymous()) {
                 return true;
             }
         }
