@@ -79,10 +79,55 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 [
                     \sprintf(
                         'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithDisjunctiveNormalFormTypeDeclarationContainingContainerInterface::class,
+                        Container\ContainerInterface::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithIntersectionTypeDeclarationContainingContainerInterface::class,
+                        Container\ContainerInterface::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithInterfaceExtendingContainerInterfaceAsTypeDeclaration::class,
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\InterfaceExtendingContainerInterface::class,
                     ),
                     9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithNullableContainerInterfaceAsTypeDeclaration::class,
+                        Container\ContainerInterface::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithUnionTypeDeclarationContainingContainerInterface::class,
+                        Container\ContainerInterface::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithUnionTypeDeclarationContainingUnknownClassAndContainerInterface::class,
+                        Container\ContainerInterface::class,
+                    ),
+                    11,
                     $this->errorTip(),
                 ],
                 [
