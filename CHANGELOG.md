@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`2.19.0...main`][2.19.0...main].
 
+### Added
+
+- Added `Constants\NoAccessToConstantViaInstanceRule`, `Methods\NoAccessToStaticMethodViaInstanceRule`, and `Properties\NoAccessToStaticPropertyViaInstanceRule`, which report an error when a constant, static method, or static property is accessed via an instance instead of a class name ([#1022]), by [@localheinz]
+
 ## [`2.19.0`][2.19.0]
 
 For a full diff see [`2.18.0...2.19.0`][2.18.0...2.19.0].
@@ -878,6 +882,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1009]: https://github.com/ergebnis/phpstan-rules/pull/1009
 [#1010]: https://github.com/ergebnis/phpstan-rules/pull/1010
 [#1011]: https://github.com/ergebnis/phpstan-rules/pull/1011
+[#1022]: https://github.com/ergebnis/phpstan-rules/pull/1022
 [#1036]: https://github.com/ergebnis/phpstan-rules/pull/1036
 [#1101]: https://github.com/ergebnis/phpstan-rules/pull/1101
 [#1139]: https://github.com/ergebnis/phpstan-rules/pull/1139

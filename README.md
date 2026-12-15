@@ -58,6 +58,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterPassedByReferenceRule`](#closuresnoparameterpassedbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule`](#closuresnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullableTypeDeclarationRule`](#closuresnoparameterwithnullabletypedeclarationrule)
+- [`Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule`](#constantsnoaccesstoconstantviainstancerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule`](#expressionsnoassignbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoCompactRule`](#expressionsnocompactrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoErrorSuppressionRule`](#expressionsnoerrorsuppressionrule)
@@ -72,6 +73,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Functions\NoReturnByReferenceRule`](#functionsnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Methods\FinalInAbstractClassRule`](#methodsfinalinabstractclassrule)
 - [`Ergebnis\PHPStan\Rules\Methods\InvokeParentHookMethodRule`](#methodsinvokeparenthookmethodrule)
+- [`Ergebnis\PHPStan\Rules\Methods\NoAccessToStaticMethodViaInstanceRule`](#methodsnoaccesstostaticmethodviainstancerule)
 - [`Ergebnis\PHPStan\Rules\Methods\NoConstructorParameterWithDefaultValueRule`](#methodsnoconstructorparameterwithdefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\Methods\NoNullableReturnTypeDeclarationRule`](#methodsnonullablereturntypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Methods\NoParameterPassedByReferenceRule`](#methodsnoparameterpassedbyreferencerule)
@@ -80,6 +82,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Methods\NoParameterWithNullableTypeDeclarationRule`](#methodsnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Methods\NoReturnByReferenceRule`](#methodsnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Methods\PrivateInFinalClassRule`](#methodsprivateinfinalclassrule)
+- [`Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule`](#propertiesnoaccesstostaticpropertyviainstancerule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule`](#propertyhooksnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule`](#propertyhooksnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Statements\NoSwitchRule`](#statementsnoswitchrule)
@@ -170,6 +173,14 @@ This rule reports an error when a closure has a parameter with `null` as default
 This rule reports an error when a closure has a parameter with a nullable type declaration.
 
 💡 Find out more in the rule documentation for [`Closures\NoParameterWithNullableTypeDeclarationRule`](doc/rules/Closures/NoParameterWithNullableTypeDeclarationRule.md).
+
+### Constants
+
+#### `Constants\NoAccessToConstantViaInstanceRule`
+
+This rule reports an error when a class constant is accessed via an instance, for example `$foo::BAR`, instead of via a class name, for example `Foo::BAR`, `self::BAR`, `static::BAR`, or `parent::BAR`. It does not report `$foo::class`, which returns the name of the class of an object.
+
+💡 Find out more in the rule documentation for [`Constants\NoAccessToConstantViaInstanceRule`](doc/rules/Constants/NoAccessToConstantViaInstanceRule.md).
 
 ### Expressions
 
@@ -265,6 +276,12 @@ This rule reports an error when a hook method that overrides a hook method in a 
 
 💡 Find out more in the rule documentation for [`Methods\InvokeParentHookMethodRule`](doc/rules/Methods/InvokeParentHookMethodRule.md).
 
+#### `Methods\NoAccessToStaticMethodViaInstanceRule`
+
+This rule reports an error when a static method is called via an instance, for example `$foo::bar()`, instead of via a class name, for example `Foo::bar()`, `self::bar()`, `static::bar()`, or `parent::bar()`.
+
+💡 Find out more in the rule documentation for [`Methods\NoAccessToStaticMethodViaInstanceRule`](doc/rules/Methods/NoAccessToStaticMethodViaInstanceRule.md).
+
 #### `Methods\NoConstructorParameterWithDefaultValueRule`
 
 This rule reports an error when a constructor has a parameter with a default value.
@@ -312,6 +329,14 @@ This rule reports an error when a method [returns by reference](https://www.php.
 This rule reports an error when a method in a `final` class is `protected` but could be `private`.
 
 💡 Find out more in the rule documentation for [`Methods\PrivateInFinalClassRule`](doc/rules/Methods/PrivateInFinalClassRule.md).
+
+### Properties
+
+#### `Properties\NoAccessToStaticPropertyViaInstanceRule`
+
+This rule reports an error when a static property is accessed via an instance, for example `$foo::$bar`, instead of via a class name, for example `Foo::$bar`, `self::$bar`, `static::$bar`, or `parent::$bar`.
+
+💡 Find out more in the rule documentation for [`Properties\NoAccessToStaticPropertyViaInstanceRule`](doc/rules/Properties/NoAccessToStaticPropertyViaInstanceRule.md).
 
 ### PropertyHooks
 
