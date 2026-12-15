@@ -53,6 +53,7 @@
     "PhpParser\\Node\\Stmt\\Foreach_",
     "PhpParser\\Node\\Stmt\\Function_",
     "PhpParser\\Node\\Stmt\\Global_",
+    "PhpParser\\Node\\Stmt\\Goto_",
     "PhpParser\\Node\\Stmt\\InlineHTML",
     "PhpParser\\Node\\Stmt\\Nop",
     "PhpParser\\Node\\Stmt\\Switch_",
