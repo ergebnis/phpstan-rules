@@ -39,6 +39,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noErrorSuppression.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoEvalRule:
 		phpstan.rules.rule: %ergebnis.noEval.enabled%
+	Ergebnis\PHPStan\Rules\Expressions\NoExtractRule:
+		phpstan.rules.rule: %ergebnis.noExtract.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoIssetRule:
 		phpstan.rules.rule: %ergebnis.noIsset.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoTernaryRule:
@@ -121,6 +123,8 @@ parameters:
 		noExtends:
 			classesAllowedToBeExtended: []
 			enabled: %ergebnis.allRules%
+		noExtract:
+			enabled: %ergebnis.allRules%
 		noIsset:
 			enabled: %ergebnis.allRules%
 		noNamedArgument:
@@ -196,6 +200,9 @@ parametersSchema:
 			enabled: bool(),
 		])
 		noEval: structure([
+			enabled: bool(),
+		])
+		noExtract: structure([
 			enabled: bool(),
 		])
 		noIsset: structure([
@@ -310,6 +317,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Expressions\NoEvalRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Expressions\NoExtractRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\Expressions\NoIssetRule
