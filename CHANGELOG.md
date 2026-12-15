@@ -11,6 +11,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 ### Added
 
 - Added `Constants\NoAccessToConstantViaInstanceRule`, `Methods\NoAccessToStaticMethodViaInstanceRule`, and `Properties\NoAccessToStaticPropertyViaInstanceRule`, which report an error when a constant, static method, or static property is accessed via an instance instead of a class name ([#1022]), by [@localheinz]
+- Added `Expressions\NoTernaryRule`, which reports an error when the ternary operator is used in its full form ([#1219]), by [@localheinz]
 
 ## [`2.19.0`][2.19.0]
 
@@ -906,6 +907,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1182]: https://github.com/ergebnis/phpstan-rules/pull/1182
 [#1186]: https://github.com/ergebnis/phpstan-rules/pull/1186
 [#1192]: https://github.com/ergebnis/phpstan-rules/pull/1192
+[#1219]: https://github.com/ergebnis/phpstan-rules/pull/1219
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

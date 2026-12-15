@@ -64,6 +64,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Expressions\NoErrorSuppressionRule`](#expressionsnoerrorsuppressionrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoEvalRule`](#expressionsnoevalrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoIssetRule`](#expressionsnoissetrule)
+- [`Ergebnis\PHPStan\Rules\Expressions\NoTernaryRule`](#expressionsnoternaryrule)
 - [`Ergebnis\PHPStan\Rules\Files\DeclareStrictTypesRule`](#filesdeclarestricttypesrule)
 - [`Ergebnis\PHPStan\Rules\Files\NoPhpstanIgnoreRule`](#filesnophpstanignorerule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoNullableReturnTypeDeclarationRule`](#functionsnonullablereturntypedeclarationrule)
@@ -213,6 +214,12 @@ This rule reports an error when the language construct [`eval()`](https://www.ph
 This rule reports an error when the language construct [`isset()`](https://www.php.net/isset) is used.
 
 💡 Find out more in the rule documentation for [`Expressions\NoIssetRule`](doc/rules/Expressions/NoIssetRule.md).
+
+#### `Expressions\NoTernaryRule`
+
+This rule reports an error when the [ternary operator](https://www.php.net/manual/en/language.operators.comparison.php#language.operators.comparison.ternary) is used in its full form `$a ? $b : $c`. For the short form `$a ?: $c`, enable the `disallowedShortTernary` rule of [`phpstan/phpstan-strict-rules`](https://github.com/phpstan/phpstan-strict-rules).
+
+💡 Find out more in the rule documentation for [`Expressions\NoTernaryRule`](doc/rules/Expressions/NoTernaryRule.md).
 
 ### Files
 

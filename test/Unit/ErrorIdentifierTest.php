@@ -168,6 +168,13 @@ final class ErrorIdentifierTest extends Framework\TestCase
         self::assertSame('ergebnis.noSwitch', $errorIdentifier->toString());
     }
 
+    public function testNoTernaryReturnsErrorIdentifier(): void
+    {
+        $errorIdentifier = ErrorIdentifier::noTernary();
+
+        self::assertSame('ergebnis.noTernary', $errorIdentifier->toString());
+    }
+
     public function testPrivateInFinalClassReturnsErrorIdentifier(): void
     {
         $errorIdentifier = ErrorIdentifier::privateInFinalClass();

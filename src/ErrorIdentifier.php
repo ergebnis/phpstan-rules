@@ -130,6 +130,11 @@ final class ErrorIdentifier
         return new self('noSwitch');
     }
 
+    public static function noTernary(): self
+    {
+        return new self('noTernary');
+    }
+
     public static function privateInFinalClass(): self
     {
         return new self('privateInFinalClass');
