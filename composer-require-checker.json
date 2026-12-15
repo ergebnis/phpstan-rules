@@ -6,6 +6,7 @@
     "Codeception\\Test\\Unit",
     "Doctrine\\ORM\\Mapping\\Embeddable",
     "Doctrine\\ORM\\Mapping\\Entity",
+    "Doctrine\\ORM\\Mapping\\MappedSuperclass",
     "false",
     "int",
     "null",

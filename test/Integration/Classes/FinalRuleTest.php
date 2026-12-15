@@ -13,12 +13,14 @@ declare(strict_types=1);
 
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Classes;
 
+use Ergebnis\PHPStan\Rules\Analyzer;
 use Ergebnis\PHPStan\Rules\Classes;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
 
 /**
+ * @covers \Ergebnis\PHPStan\Rules\Analyzer
  * @covers \Ergebnis\PHPStan\Rules\Classes\FinalRule
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
@@ -560,6 +562,8 @@ final class FinalRuleTest extends Testing\RuleTestCase
     protected function getRule(): Rules\Rule
     {
         return new Classes\FinalRule(
+            new Analyzer(),
+            self::createReflectionProvider(),
             $this->allowAbstractClasses,
             $this->classesNotRequiredToBeAbstractOrFinal,
             $this->ignoreDoctrineEntities,
