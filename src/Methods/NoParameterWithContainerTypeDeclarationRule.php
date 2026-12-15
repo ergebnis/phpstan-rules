@@ -179,7 +179,13 @@ final class NoParameterWithContainerTypeDeclarationRule implements
                 /** @var string $parameterName */
                 $parameterName = $variable->name;
 
-                $classUsedInTypeDeclaration = $this->reflectionProvider->getClass($scope->resolveName($type));
+                $classNameUsedInTypeDeclaration = $scope->resolveName($type);
+
+                if (!$this->reflectionProvider->hasClass($classNameUsedInTypeDeclaration)) {
+                    return $errors;
+                }
+
+                $classUsedInTypeDeclaration = $this->reflectionProvider->getClass($classNameUsedInTypeDeclaration);
 
                 if ($classUsedInTypeDeclaration->isInterface()) {
                     foreach ($this->interfacesImplementedByContainers as $interfaceImplementedByContainer) {
