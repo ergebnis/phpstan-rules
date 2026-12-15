@@ -187,7 +187,7 @@ This rule reports an error when a class constant is accessed via an instance, fo
 
 #### `Expressions\NoAssignByReferenceRule`
 
-This rule reports an error when [a variable is assigned by reference](https://www.php.net/manual/en/language.references.whatdo.php#language.references.whatdo.assign).
+This rule reports an error when [a variable is assigned by reference](https://www.php.net/manual/en/language.references.whatdo.php#language.references.whatdo.assign), iterated over by reference with `foreach`, imported into a closure by reference, or used as an array item by reference.
 
 💡 Find out more in the rule documentation for [`Expressions\NoAssignByReferenceRule`](doc/rules/Expressions/NoAssignByReferenceRule.md).
 

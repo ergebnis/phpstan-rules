@@ -23,9 +23,11 @@ foreach ($values as &$value) {
 $count = 0;
 
 $closure = static function () use ($count): void {
+    echo $count;
 };
 
 $closure = static function () use (&$count): void {
+    ++$count;
 };
 
 $array = [

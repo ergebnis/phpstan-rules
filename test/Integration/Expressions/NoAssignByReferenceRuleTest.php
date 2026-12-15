@@ -60,17 +60,17 @@ final class NoAssignByReferenceRuleTest extends Testing\RuleTestCase
                 ],
                 [
                     'Importing a variable into a closure by reference should not be used.',
-                    28,
+                    29,
                     $this->errorTip(),
                 ],
                 [
                     'Array item by reference should not be used.',
-                    36,
+                    38,
                     $this->errorTip(),
                 ],
                 [
                     'Array item by reference should not be used.',
-                    41,
+                    43,
                     $this->errorTip(),
                 ],
                 [
