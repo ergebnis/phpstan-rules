@@ -7,6 +7,7 @@
     "Doctrine\\ORM\\Mapping\\Embeddable",
     "Doctrine\\ORM\\Mapping\\Entity",
     "false",
+    "int",
     "null",
     "PhpParser\\Comment\\Doc",
     "PhpParser\\Node",
