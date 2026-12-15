@@ -91,6 +91,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Properties\PrivateInFinalClassRule`](#propertiesprivateinfinalclassrule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule`](#propertyhooksnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule`](#propertyhooksnoreturnbyreferencerule)
+- [`Ergebnis\PHPStan\Rules\Statements\NoGlobalRule`](#statementsnoglobalrule)
 - [`Ergebnis\PHPStan\Rules\Statements\NoSwitchRule`](#statementsnoswitchrule)
 
 ### ArrowFunctions
@@ -395,6 +396,12 @@ This rule reports an error when a [property hook](https://www.php.net/manual/en/
 💡 Find out more in the rule documentation for [`PropertyHooks\NoReturnByReferenceRule`](doc/rules/PropertyHooks/NoReturnByReferenceRule.md).
 
 ### Statements
+
+#### `Statements\NoGlobalRule`
+
+This rule reports an error when the keyword [`global`](https://www.php.net/manual/en/language.variables.scope.php#language.variables.scope.global) is used.
+
+💡 Find out more in the rule documentation for [`Statements\NoGlobalRule`](doc/rules/Statements/NoGlobalRule.md).
 
 #### `Statements\NoSwitchRule`
 

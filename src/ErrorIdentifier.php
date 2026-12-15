@@ -80,6 +80,11 @@ final class ErrorIdentifier
         return new self('noExtract');
     }
 
+    public static function noGlobal(): self
+    {
+        return new self('noGlobal');
+    }
+
     public static function noIsset(): self
     {
         return new self('noIsset');
