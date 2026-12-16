@@ -130,8 +130,8 @@ This rule reports an error when a non-anonymous class is not `final`.
 
 💡 By default, this rule ignores classes that
 
-- use `@Entity`, `@ORM\Entity`, or `@ORM\Mapping\Entity` annotations
-- use `Doctrine\ORM\Mapping\Entity` attributes
+- use `@Entity`, `@ORM\Entity`, `@ORM\Mapping\Entity`, `@Doctrine\ORM\Mapping\Entity`, `@MappedSuperclass`, `@ORM\MappedSuperclass`, `@ORM\Mapping\MappedSuperclass`, or `@Doctrine\ORM\Mapping\MappedSuperclass` annotations
+- use `Doctrine\ORM\Mapping\Entity` or `Doctrine\ORM\Mapping\MappedSuperclass` attributes
 
 on the class level.
 
@@ -273,7 +273,7 @@ This rule reports an error when a function [returns by reference](https://www.ph
 
 This rule reports an error when a concrete `public` or `protected` method in an `abstract` class is not `final`.
 
-💡 By default, this rule ignores Doctrine entities.
+💡 By default, this rule ignores Doctrine entities and mapped superclasses.
 
 💡 Find out more in the rule documentation for [`Methods\FinalInAbstractClassRule`](doc/rules/Methods/FinalInAbstractClassRule.md).
 

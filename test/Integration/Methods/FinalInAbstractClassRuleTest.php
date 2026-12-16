@@ -13,12 +13,14 @@ declare(strict_types=1);
 
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Methods;
 
+use Ergebnis\PHPStan\Rules\Analyzer;
 use Ergebnis\PHPStan\Rules\Methods;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
 
 /**
+ * @covers \Ergebnis\PHPStan\Rules\Analyzer
  * @covers \Ergebnis\PHPStan\Rules\Methods\FinalInAbstractClassRule
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
@@ -428,12 +430,31 @@ final class FinalInAbstractClassRuleTest extends Testing\RuleTestCase
                     12,
                     $this->errorTip(),
                 ],
+                [
+                    \sprintf(
+                        'Method %s::method() is not final, but since the containing class is abstract, it should be.',
+                        Test\Fixture\Methods\FinalInAbstractClassRule\AbstractClassWithPublicMethodAndMappedSuperclassAttribute::class,
+                    ),
+                    12,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() is not final, but since the containing class is abstract, it should be.',
+                        Test\Fixture\Methods\FinalInAbstractClassRule\AbstractClassWithPublicMethodAndOrmMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    12,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
 
     protected function getRule(): Rules\Rule
     {
-        return new Methods\FinalInAbstractClassRule($this->ignoreDoctrineEntities);
+        return new Methods\FinalInAbstractClassRule(
+            new Analyzer(),
+            $this->ignoreDoctrineEntities,
+        );
     }
 }

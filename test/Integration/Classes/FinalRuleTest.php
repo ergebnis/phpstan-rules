@@ -13,12 +13,14 @@ declare(strict_types=1);
 
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Classes;
 
+use Ergebnis\PHPStan\Rules\Analyzer;
 use Ergebnis\PHPStan\Rules\Classes;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
 
 /**
+ * @covers \Ergebnis\PHPStan\Rules\Analyzer
  * @covers \Ergebnis\PHPStan\Rules\Classes\FinalRule
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
@@ -138,6 +140,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                     7,
                     $this->errorTip(),
                 ],
+                [
+                    \sprintf(
+                        'Class %s is not final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
@@ -220,6 +230,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                         Test\Fixture\Classes\FinalRule\ExampleClass::class,
                     ),
                     7,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
                     $this->errorTip(),
                 ],
             ],
@@ -306,6 +324,14 @@ final class FinalRuleTest extends Testing\RuleTestCase
                         Test\Fixture\Classes\FinalRule\ClassWithoutOrmEntityAnnotationInMultilineDocBlock::class,
                     ),
                     12,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is not final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
                     $this->errorTip(),
                 ],
             ],
@@ -481,6 +507,54 @@ final class FinalRuleTest extends Testing\RuleTestCase
                     12,
                     $this->errorTip(),
                 ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithMappedSuperclassAttribute::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityListenersAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithDoctrineOrmMappingEntityAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithDoctrineOrmMappingMappedSuperclassAnnotationInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Class %s is neither abstract nor final.',
+                        Test\Fixture\Classes\FinalRule\ClassWithOrmEntityAnnotationWithArgumentsInMultilineDocBlock::class,
+                    ),
+                    10,
+                    $this->errorTip(),
+                ],
             ],
         );
     }
@@ -488,6 +562,8 @@ final class FinalRuleTest extends Testing\RuleTestCase
     protected function getRule(): Rules\Rule
     {
         return new Classes\FinalRule(
+            new Analyzer(),
+            self::createReflectionProvider(),
             $this->allowAbstractClasses,
             $this->classesNotRequiredToBeAbstractOrFinal,
             $this->ignoreDoctrineEntities,
