@@ -58,6 +58,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterPassedByReferenceRule`](#closuresnoparameterpassedbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule`](#closuresnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullableTypeDeclarationRule`](#closuresnoparameterwithnullabletypedeclarationrule)
+- [`Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule`](#closuresnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule`](#constantsnoaccesstoconstantviainstancerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule`](#expressionsnoassignbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoCompactRule`](#expressionsnocompactrule)
@@ -174,6 +175,12 @@ This rule reports an error when a closure has a parameter with `null` as default
 This rule reports an error when a closure has a parameter with a nullable type declaration.
 
 💡 Find out more in the rule documentation for [`Closures\NoParameterWithNullableTypeDeclarationRule`](doc/rules/Closures/NoParameterWithNullableTypeDeclarationRule.md).
+
+#### `Closures\NoReturnByReferenceRule`
+
+This rule reports an error when a closure [returns by reference](https://www.php.net/manual/en/language.references.return.php).
+
+💡 Find out more in the rule documentation for [`Closures\NoReturnByReferenceRule`](doc/rules/Closures/NoReturnByReferenceRule.md).
 
 ### Constants
 

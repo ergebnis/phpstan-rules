@@ -23,6 +23,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullDefaultValue.enabled%
+	Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule:
+		phpstan.rules.rule: %ergebnis.noReturnByReference.enabled%
 	Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule:
 		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule:
@@ -278,6 +280,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule
