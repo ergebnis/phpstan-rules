@@ -36,6 +36,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Adjusted `CallLikes\NoNamedArgumentRule` to report named arguments in nullsafe method calls once and to resolve `self`, `static`, and `parent` in error messages ([#1226]), by [@localheinz]
 - Adjusted `Expressions\NoAssignByReferenceRule` to report iterating by reference with `foreach`, importing variables into closures by reference, and array items by reference ([#1228]), by [@localheinz]
 - Adjusted `Classes\FinalRule` and `Methods\FinalInAbstractClassRule` to detect Doctrine entities the same way, to ignore Doctrine mapped superclasses, to recognize fully qualified annotations such as `@Doctrine\ORM\Mapping\Entity`, and to no longer ignore classes with annotations that only start with `Entity`, such as `@ORM\EntityListeners` ([#1229]), by [@localheinz]
+- Adjusted `Methods\PrivateInFinalClassRule` to report a `protected` method in a `final` class when a parent class declares the method only `private` ([#1243]), by [@localheinz]
 
 ## [`2.19.0`][2.19.0]
 
@@ -950,6 +951,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1238]: https://github.com/ergebnis/phpstan-rules/pull/1238
 [#1240]: https://github.com/ergebnis/phpstan-rules/pull/1240
 [#1241]: https://github.com/ergebnis/phpstan-rules/pull/1241
+[#1243]: https://github.com/ergebnis/phpstan-rules/pull/1243
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech
