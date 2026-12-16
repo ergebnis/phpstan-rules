@@ -89,6 +89,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule:
 		phpstan.rules.rule: %ergebnis.noReturnByReference.enabled%
+	Ergebnis\PHPStan\Rules\Statements\NoGlobalRule:
+		phpstan.rules.rule: %ergebnis.noGlobal.enabled%
 	Ergebnis\PHPStan\Rules\Statements\NoSwitchRule:
 		phpstan.rules.rule: %ergebnis.noSwitch.enabled%
 
@@ -124,6 +126,8 @@ parameters:
 			classesAllowedToBeExtended: []
 			enabled: %ergebnis.allRules%
 		noExtract:
+			enabled: %ergebnis.allRules%
+		noGlobal:
 			enabled: %ergebnis.allRules%
 		noIsset:
 			enabled: %ergebnis.allRules%
@@ -203,6 +207,9 @@ parametersSchema:
 			enabled: bool(),
 		])
 		noExtract: structure([
+			enabled: bool(),
+		])
+		noGlobal: structure([
 			enabled: bool(),
 		])
 		noIsset: structure([
@@ -399,6 +406,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Statements\NoGlobalRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\Statements\NoSwitchRule

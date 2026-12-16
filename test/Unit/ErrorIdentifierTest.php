@@ -105,6 +105,13 @@ final class ErrorIdentifierTest extends Framework\TestCase
         self::assertSame('ergebnis.noExtract', $errorIdentifier->toString());
     }
 
+    public function testNoGlobalReturnsErrorIdentifier(): void
+    {
+        $errorIdentifier = ErrorIdentifier::noGlobal();
+
+        self::assertSame('ergebnis.noGlobal', $errorIdentifier->toString());
+    }
+
     public function testNoIssetReturnsErrorIdentifier(): void
     {
         $errorIdentifier = ErrorIdentifier::noIsset();
