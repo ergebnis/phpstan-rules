@@ -73,6 +73,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Files\NoPhpstanIgnoreRule`](#filesnophpstanignorerule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoNullableReturnTypeDeclarationRule`](#functionsnonullablereturntypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoParameterPassedByReferenceRule`](#functionsnoparameterpassedbyreferencerule)
+- [`Ergebnis\PHPStan\Rules\Functions\NoParameterWithContainerTypeDeclarationRule`](#functionsnoparameterwithcontainertypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoParameterWithNullDefaultValueRule`](#functionsnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoParameterWithNullableTypeDeclarationRule`](#functionsnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Functions\NoReturnByReferenceRule`](#functionsnoreturnbyreferencerule)
@@ -279,6 +280,12 @@ This rule reports an error when a function uses a nullable return type declarati
 This rule reports an error when a function has a parameter that is [passed by reference](https://www.php.net/manual/en/language.references.pass.php).
 
 💡 Find out more in the rule documentation for [`Functions\NoParameterPassedByReferenceRule`](doc/rules/Functions/NoParameterPassedByReferenceRule.md).
+
+#### `Functions\NoParameterWithContainerTypeDeclarationRule`
+
+This rule reports an error when a function has a parameter with a type declaration for a known dependency injection container or service locator.
+
+💡 Find out more in the rule documentation for [`Functions\NoParameterWithContainerTypeDeclarationRule`](doc/rules/Functions/NoParameterWithContainerTypeDeclarationRule.md).
 
 #### `Functions\NoParameterWithNullDefaultValueRule`
 

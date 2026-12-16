@@ -17,6 +17,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Added `Expressions\NoExtractRule`, which reports an error when the function `extract()` is used ([#1232]), by [@localheinz]
 - Added `Statements\NoGlobalRule`, which reports an error when the keyword `global` is used ([#1233]), by [@localheinz]
 - Added `Statements\NoGotoRule`, which reports an error when the operator `goto` is used ([#1234]), by [@localheinz]
+- Added `Functions\NoParameterWithContainerTypeDeclarationRule`, which reports an error when a function has a parameter with a type declaration for a known dependency injection container or service locator ([#1235]), by [@localheinz]
 - Added `ArrowFunctions\NoReturnByReferenceRule`, which reports an error when an arrow function returns by reference ([#1236]), by [@localheinz]
 - Added `Properties\PrivateInFinalClassRule`, which reports an error when a property in a `final` class is `protected` but could be `private` ([#1238]), by [@localheinz]
 
@@ -942,6 +943,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1232]: https://github.com/ergebnis/phpstan-rules/pull/1232
 [#1233]: https://github.com/ergebnis/phpstan-rules/pull/1233
 [#1234]: https://github.com/ergebnis/phpstan-rules/pull/1234
+[#1235]: https://github.com/ergebnis/phpstan-rules/pull/1235
 [#1236]: https://github.com/ergebnis/phpstan-rules/pull/1236
 [#1238]: https://github.com/ergebnis/phpstan-rules/pull/1238
 
