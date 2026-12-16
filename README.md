@@ -50,6 +50,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterPassedByReferenceRule`](#arrowfunctionsnoparameterpassedbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullDefaultValueRule`](#arrowfunctionsnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullableTypeDeclarationRule`](#arrowfunctionsnoparameterwithnullabletypedeclarationrule)
+- [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoReturnByReferenceRule`](#arrowfunctionsnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\CallLikes\NoNamedArgumentRule`](#calllikesnonamedargumentrule)
 - [`Ergebnis\PHPStan\Rules\Classes\FinalRule`](#classesfinalrule)
 - [`Ergebnis\PHPStan\Rules\Classes\NoExtendsRule`](#classesnoextendsrule)
@@ -114,6 +115,12 @@ This rule reports an error when an arrow function has a parameter with `null` as
 This rule reports an error when an arrow function has a parameter with a nullable type declaration.
 
 💡 Find out more in the rule documentation for [`ArrowFunctions\NoParameterWithNullableTypeDeclarationRule`](doc/rules/ArrowFunctions/NoParameterWithNullableTypeDeclarationRule.md).
+
+#### `ArrowFunctions\NoReturnByReferenceRule`
+
+This rule reports an error when an arrow function [returns by reference](https://www.php.net/manual/en/language.references.return.php).
+
+💡 Find out more in the rule documentation for [`ArrowFunctions\NoReturnByReferenceRule`](doc/rules/ArrowFunctions/NoReturnByReferenceRule.md).
 
 ### CallLikes
 

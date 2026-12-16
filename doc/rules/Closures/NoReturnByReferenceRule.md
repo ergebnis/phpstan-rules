@@ -53,6 +53,7 @@ parameters:
 
 💡 The `enabled` parameter for `noReturnByReference` also enables or disables the following rules:
 
+- [`ArrowFunctions\NoReturnByReferenceRule`](../../../doc/rules/ArrowFunctions/NoReturnByReferenceRule.md)
 - [`Functions\NoReturnByReferenceRule`](../../../doc/rules/Functions/NoReturnByReferenceRule.md)
 - [`Methods\NoReturnByReferenceRule`](../../../doc/rules/Methods/NoReturnByReferenceRule.md)
 - [`PropertyHooks\NoReturnByReferenceRule`](../../../doc/rules/PropertyHooks/NoReturnByReferenceRule.md)
