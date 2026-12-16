@@ -17,6 +17,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 
 - Adjusted `Methods\NoParameterWithContainerTypeDeclarationRule` to skip parameters with type declarations of unknown classes instead of crashing ([#1222]), by [@localheinz]
 - Adjusted `Methods\NoParameterPassedByReferenceRule`, `Methods\NoParameterWithNullDefaultValueRule`, and `Methods\NoParameterWithNullableTypeDeclarationRule` to skip parameters that a parent class or an implemented interface declares the same way ([#1223]), by [@localheinz]
+- Adjusted `Methods\FinalInAbstractClassRule` to compare the name of the constructor case-insensitively ([#1224]), by [@localheinz]
 
 ## [`2.19.0`][2.19.0]
 
@@ -915,6 +916,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1219]: https://github.com/ergebnis/phpstan-rules/pull/1219
 [#1222]: https://github.com/ergebnis/phpstan-rules/pull/1222
 [#1223]: https://github.com/ergebnis/phpstan-rules/pull/1223
+[#1224]: https://github.com/ergebnis/phpstan-rules/pull/1224
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

@@ -142,7 +142,7 @@ final class FinalInAbstractClassRule implements
             return [];
         }
 
-        if ('__construct' === $node->name->name) {
+        if ('__construct' === $node->name->toLowerString()) {
             return [];
         }
 
