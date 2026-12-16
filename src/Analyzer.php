@@ -85,6 +85,32 @@ final class Analyzer
         return false;
     }
 
+    /**
+     * @param list<string> $interfacesImplementedByContainers
+     */
+    public function isContainer(
+        Reflection\ClassReflection $classReflection,
+        array $interfacesImplementedByContainers
+    ): bool {
+        foreach ($interfacesImplementedByContainers as $interfaceImplementedByContainer) {
+            if ($classReflection->isInterface()) {
+                if ($classReflection->getName() === $interfaceImplementedByContainer) {
+                    return true;
+                }
+
+                if ($classReflection->getNativeReflection()->isSubclassOf($interfaceImplementedByContainer)) {
+                    return true;
+                }
+            }
+
+            if ($classReflection->getNativeReflection()->implementsInterface($interfaceImplementedByContainer)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function isDoctrineEntityOrMappedSuperclass(Reflection\ClassReflection $classReflection): bool
     {
         foreach ($classReflection->getNativeReflection()->getAttributes() as $attribute) {
@@ -112,5 +138,41 @@ final class Analyzer
         }
 
         return false;
+    }
+
+    /**
+     * @param null|Node\ComplexType|Node\Identifier|Node\Name $typeDeclaration
+     *
+     * @return list<Node\Name>
+     */
+    public function namesInTypeDeclaration($typeDeclaration): array
+    {
+        if ($typeDeclaration instanceof Node\Name) {
+            return [
+                $typeDeclaration,
+            ];
+        }
+
+        if ($typeDeclaration instanceof Node\NullableType) {
+            return $this->namesInTypeDeclaration($typeDeclaration->type);
+        }
+
+        if (
+            $typeDeclaration instanceof Node\UnionType
+            || $typeDeclaration instanceof Node\IntersectionType
+        ) {
+            $names = [];
+
+            foreach ($typeDeclaration->types as $type) {
+                $names = \array_merge(
+                    $names,
+                    $this->namesInTypeDeclaration($type),
+                );
+            }
+
+            return $names;
+        }
+
+        return [];
     }
 }

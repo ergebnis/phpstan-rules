@@ -51,6 +51,7 @@ $finder = Finder::create()
         'Constants/PrivateInFinalClassRule/FinalClassWithProtectedConstantsInSingleStatement.php',
         'Constants/PrivateInFinalClassRule/TraitWithProtectedConstant.php',
         'Functions/NoNullableReturnTypeDeclarationRule/script.php',
+        'Functions/NoParameterWithContainerTypeDeclarationRule/script.php',
         'Functions/NoParameterWithNullableTypeDeclarationRule/script.php',
         'Methods/NoNullableReturnTypeDeclarationRule/ClassWithMethodWithNullableUnionReturnTypeDeclaration.php',
         'Methods/NoNullableReturnTypeDeclarationRule/InterfaceWithMethodWithNullableUnionReturnTypeDeclaration.php',
