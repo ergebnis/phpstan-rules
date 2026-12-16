@@ -48,6 +48,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoNullableReturnTypeDeclarationRule`](#arrowfunctionsnonullablereturntypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterPassedByReferenceRule`](#arrowfunctionsnoparameterpassedbyreferencerule)
+- [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithContainerTypeDeclarationRule`](#arrowfunctionsnoparameterwithcontainertypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullDefaultValueRule`](#arrowfunctionsnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullableTypeDeclarationRule`](#arrowfunctionsnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\ArrowFunctions\NoReturnByReferenceRule`](#arrowfunctionsnoreturnbyreferencerule)
@@ -110,6 +111,12 @@ This rule reports an error when an arrow function uses a nullable return type de
 This rule reports an error when an arrow function has a parameter that is [passed by reference](https://www.php.net/manual/en/language.references.pass.php).
 
 💡 Find out more in the rule documentation for [`ArrowFunctions\NoParameterPassedByReferenceRule`](doc/rules/ArrowFunctions/NoParameterPassedByReferenceRule.md).
+
+#### `ArrowFunctions\NoParameterWithContainerTypeDeclarationRule`
+
+This rule reports an error when an arrow function has a parameter with a type declaration for a known dependency injection container or service locator.
+
+💡 Find out more in the rule documentation for [`ArrowFunctions\NoParameterWithContainerTypeDeclarationRule`](doc/rules/ArrowFunctions/NoParameterWithContainerTypeDeclarationRule.md).
 
 #### `ArrowFunctions\NoParameterWithNullDefaultValueRule`
 

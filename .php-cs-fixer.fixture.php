@@ -40,6 +40,7 @@ $ruleSet = PhpCsFixer\Config\RuleSet\Php74::create()
 $finder = Finder::create()
     ->in(__DIR__ . '/test/Fixture/')
     ->notPath([
+        'ArrowFunctions/NoParameterWithContainerTypeDeclarationRule/script.php',
         'CallLikes/NoNamedArgumentRule/ClassInvokingMethodsThatCannotBeResolved.php',
         'CallLikes/NoNamedArgumentRule/ClassReferencingItselfAndParentClass.php',
         'CallLikes/NoNamedArgumentRule/ClassUsingInvokableClass.php',
