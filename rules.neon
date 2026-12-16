@@ -3,6 +3,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noNullableReturnTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterPassedByReferenceRule:
 		phpstan.rules.rule: %ergebnis.noParameterPassedByReference.enabled%
+	Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithContainerTypeDeclarationRule:
+		phpstan.rules.rule: %ergebnis.noParameterWithContainerTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullableTypeDeclarationRule:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullDefaultValueRule:
@@ -275,6 +277,11 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterPassedByReferenceRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithContainerTypeDeclarationRule
+		arguments:
+			interfacesImplementedByContainers: %ergebnis.noParameterWithContainerTypeDeclaration.interfacesImplementedByContainers%
 
 	-
 		class: Ergebnis\PHPStan\Rules\ArrowFunctions\NoParameterWithNullableTypeDeclarationRule

@@ -21,6 +21,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Added `ArrowFunctions\NoReturnByReferenceRule`, which reports an error when an arrow function returns by reference ([#1236]), by [@localheinz]
 - Added `Properties\PrivateInFinalClassRule`, which reports an error when a property in a `final` class is `protected` but could be `private` ([#1238]), by [@localheinz]
 - Added `Closures\NoParameterWithContainerTypeDeclarationRule`, which reports an error when a closure has a parameter with a type declaration for a known dependency injection container or service locator ([#1240]), by [@localheinz]
+- Added `ArrowFunctions\NoParameterWithContainerTypeDeclarationRule`, which reports an error when an arrow function has a parameter with a type declaration for a known dependency injection container or service locator ([#1241]), by [@localheinz]
 
 ### Changed
 
@@ -948,6 +949,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1236]: https://github.com/ergebnis/phpstan-rules/pull/1236
 [#1238]: https://github.com/ergebnis/phpstan-rules/pull/1238
 [#1240]: https://github.com/ergebnis/phpstan-rules/pull/1240
+[#1241]: https://github.com/ergebnis/phpstan-rules/pull/1241
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech
