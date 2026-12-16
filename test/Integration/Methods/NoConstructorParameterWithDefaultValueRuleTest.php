@@ -50,7 +50,7 @@ final class NoConstructorParameterWithDefaultValueRuleTest extends Testing\RuleT
             [
                 [
                     \sprintf(
-                        'Constructor in %s has parameter $bar with default value.',
+                        'Constructor of %s has parameter $bar with default value.',
                         Test\Fixture\Methods\NoConstructorParameterWithDefaultValueRule\ClassWithConstructorWithParameterWithDefaultValue::class,
                     ),
                     9,
@@ -58,7 +58,7 @@ final class NoConstructorParameterWithDefaultValueRuleTest extends Testing\RuleT
                 ],
                 [
                     \sprintf(
-                        'Constructor in %s has parameter $bar with default value.',
+                        'Constructor of %s has parameter $bar with default value.',
                         Test\Fixture\Methods\NoConstructorParameterWithDefaultValueRule\ClassWithConstructorWithWrongCapitalizationWithParameterWithDefaultValue::class,
                     ),
                     9,

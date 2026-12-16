@@ -57,7 +57,7 @@ final class NoExtendsRuleTest extends Testing\RuleTestCase
             [
                 [
                     \sprintf(
-                        'Class "%s" is not allowed to extend "%s".',
+                        'Class %s is not allowed to extend %s.',
                         Test\Fixture\Classes\NoExtendsRule\ClassExtendingOtherClass::class,
                         Test\Fixture\Classes\NoExtendsRule\OtherClass::class,
                     ),
@@ -66,7 +66,7 @@ final class NoExtendsRuleTest extends Testing\RuleTestCase
                 ],
                 [
                     \sprintf(
-                        'Anonymous class is not allowed to extend "%s".',
+                        'Anonymous class is not allowed to extend %s.',
                         Test\Fixture\Classes\NoExtendsRule\OtherClass::class,
                     ),
                     10,

@@ -84,7 +84,7 @@ final class NoTernaryRule implements
         }
 
         return [
-            Rules\RuleErrorBuilder::message('Ternary operator ? : should not be used.')
+            Rules\RuleErrorBuilder::message('Ternary operator "? :" should not be used.')
                 ->identifier(ErrorIdentifier::noTernary()->toString())
                 ->tip(Documentation\ErrorTip::for($this))
                 ->build(),

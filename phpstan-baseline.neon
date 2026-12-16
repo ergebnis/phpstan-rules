@@ -61,7 +61,7 @@ parameters:
 			path: src/MethodName.php
 
 		-
-			message: '#^Constructor in Ergebnis\\PHPStan\\Rules\\Methods\\InvokeParentHookMethodRule has parameter \$hookMethods with default value\.$#'
+			message: '#^Constructor of Ergebnis\\PHPStan\\Rules\\Methods\\InvokeParentHookMethodRule has parameter \$hookMethods with default value\.$#'
 			identifier: ergebnis.noConstructorParameterWithDefaultValue
 			count: 1
 			path: src/Methods/InvokeParentHookMethodRule.php

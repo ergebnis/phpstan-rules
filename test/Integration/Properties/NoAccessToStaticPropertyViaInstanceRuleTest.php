@@ -49,37 +49,37 @@ final class NoAccessToStaticPropertyViaInstanceRuleTest extends Testing\RuleTest
             self::phpFilesIn(__DIR__ . '/../../Fixture/Properties/NoAccessToStaticPropertyViaInstanceRule'),
             [
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     7,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     9,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     11,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     12,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     13,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     14,
                     $this->errorTip(),
                 ],
                 [
-                    'Static property $bar should be accessed via class name, not via instance.',
+                    'Static property $bar is accessed via instance.',
                     15,
                     $this->errorTip(),
                 ],

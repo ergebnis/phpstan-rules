@@ -49,7 +49,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
             self::phpFilesIn(__DIR__ . '/../../Fixture/Files/NoPhpstanIgnoreRule'),
             [
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     5,
                     $this->errorTip(),
                 ],
@@ -58,7 +58,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     6,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     8,
                     $this->errorTip(),
                 ],
@@ -67,12 +67,12 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     9,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     11,
                     $this->errorTip(),
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     11,
                     $this->errorTip(),
                 ],
@@ -85,12 +85,12 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     12,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     14,
                     $this->errorTip(),
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     15,
                     $this->errorTip(),
                 ],
@@ -99,7 +99,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     15,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore.',
                     17,
                     $this->errorTip(),
                 ],
@@ -112,7 +112,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     18,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-line.',
                     19,
                     $this->errorTip(),
                 ],
@@ -121,7 +121,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     19,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-line.',
                     20,
                     $this->errorTip(),
                 ],
@@ -130,7 +130,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     20,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-line.',
                     21,
                     $this->errorTip(),
                 ],
@@ -139,7 +139,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     21,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-line.',
                     22,
                     $this->errorTip(),
                 ],
@@ -148,12 +148,12 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     22,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     24,
                     $this->errorTip(),
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-line.',
                     25,
                     $this->errorTip(),
                 ],
@@ -166,12 +166,12 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     25,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     27,
                     $this->errorTip(),
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     27,
                     $this->errorTip(),
                 ],
@@ -184,12 +184,12 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     28,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     30,
                     $this->errorTip(),
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     30,
                     $this->errorTip(),
                 ],
@@ -202,7 +202,7 @@ final class NoPhpStanIgnoreRuleTest extends Testing\RuleTestCase
                     31,
                 ],
                 [
-                    'Errors reported by phpstan/phpstan should not be ignored via "@phpstan-ignore-next-line", fix the error or use the baseline instead.',
+                    'Errors reported by phpstan/phpstan should not be ignored via @phpstan-ignore-next-line.',
                     33,
                     $this->errorTip(),
                 ],

@@ -113,7 +113,7 @@ final class NoAccessToConstantViaInstanceRule implements
         }
 
         $message = \sprintf(
-            'Constant %s should be accessed via class name, not via instance.',
+            'Constant %s is accessed via instance.',
             $node->name->toString(),
         );
 

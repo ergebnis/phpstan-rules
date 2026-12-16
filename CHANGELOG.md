@@ -13,6 +13,10 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Added `Constants\NoAccessToConstantViaInstanceRule`, `Methods\NoAccessToStaticMethodViaInstanceRule`, and `Properties\NoAccessToStaticPropertyViaInstanceRule`, which report an error when a constant, static method, or static property is accessed via an instance instead of a class name ([#1022]), by [@localheinz]
 - Added `Expressions\NoTernaryRule`, which reports an error when the ternary operator is used in its full form ([#1219]), by [@localheinz]
 
+### Changed
+
+- Aligned the error messages of `CallLikes\NoNamedArgumentRule`, `Classes\NoExtendsRule`, `Expressions\NoErrorSuppressionRule`, `Files\DeclareStrictTypesRule`, `Files\NoPhpstanIgnoreRule`, `Methods\NoConstructorParameterWithDefaultValueRule`, `Methods\NoParameterWithContainerTypeDeclarationRule`, and `Statements\NoSwitchRule` with the error messages of other rules ([#1227]), by [@localheinz]
+
 ### Fixed
 
 - Adjusted `Methods\NoParameterWithContainerTypeDeclarationRule` to skip parameters with type declarations of unknown classes instead of crashing ([#1222]), by [@localheinz]
@@ -921,6 +925,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1224]: https://github.com/ergebnis/phpstan-rules/pull/1224
 [#1225]: https://github.com/ergebnis/phpstan-rules/pull/1225
 [#1226]: https://github.com/ergebnis/phpstan-rules/pull/1226
+[#1227]: https://github.com/ergebnis/phpstan-rules/pull/1227
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

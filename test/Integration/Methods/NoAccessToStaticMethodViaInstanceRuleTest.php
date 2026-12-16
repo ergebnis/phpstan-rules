@@ -49,32 +49,32 @@ final class NoAccessToStaticMethodViaInstanceRuleTest extends Testing\RuleTestCa
             self::phpFilesIn(__DIR__ . '/../../Fixture/Methods/NoAccessToStaticMethodViaInstanceRule'),
             [
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     7,
                     $this->errorTip(),
                 ],
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     9,
                     $this->errorTip(),
                 ],
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     12,
                     $this->errorTip(),
                 ],
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     15,
                     $this->errorTip(),
                 ],
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     16,
                     $this->errorTip(),
                 ],
                 [
-                    'Static method bar() should be called via class name, not via instance.',
+                    'Static method bar() is called via instance.',
                     17,
                     $this->errorTip(),
                 ],

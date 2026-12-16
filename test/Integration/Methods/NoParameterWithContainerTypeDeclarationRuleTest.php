@@ -51,7 +51,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
             [
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassImplementingContainerInterfaceWithMethodWithParameterWithSelfAsTypeDeclaration::class,
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassImplementingContainerInterfaceWithMethodWithParameterWithSelfAsTypeDeclaration::class,
                     ),
@@ -60,7 +60,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithClassImplementingContainerInterfaceAsTypeDeclaration::class,
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassImplementingContainerInterface::class,
                     ),
@@ -69,7 +69,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithContainerInterfaceAsTypeDeclaration::class,
                         Container\ContainerInterface::class,
                     ),
@@ -78,7 +78,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithDisjunctiveNormalFormTypeDeclarationContainingContainerInterface::class,
                         Container\ContainerInterface::class,
                     ),
@@ -87,7 +87,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithIntersectionTypeDeclarationContainingContainerInterface::class,
                         Container\ContainerInterface::class,
                     ),
@@ -96,7 +96,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithInterfaceExtendingContainerInterfaceAsTypeDeclaration::class,
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\InterfaceExtendingContainerInterface::class,
                     ),
@@ -105,7 +105,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithNullableContainerInterfaceAsTypeDeclaration::class,
                         Container\ContainerInterface::class,
                     ),
@@ -114,7 +114,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithUnionTypeDeclarationContainingContainerInterface::class,
                         Container\ContainerInterface::class,
                     ),
@@ -123,7 +123,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassWithMethodWithParameterWithUnionTypeDeclarationContainingUnknownClassAndContainerInterface::class,
                         Container\ContainerInterface::class,
                     ),
@@ -132,7 +132,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method %s::method() has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method %s::method() has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\InterfaceWithMethodWithParameterWithContainerInterfaceAsTypeDeclaration::class,
                         Container\ContainerInterface::class,
                     ),
@@ -141,7 +141,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method __construct() in anonymous class has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method __construct() in anonymous class has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\ClassImplementingContainerInterface::class,
                     ),
                     29,
@@ -149,7 +149,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method __construct() in anonymous class has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method __construct() in anonymous class has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Container\ContainerInterface::class,
                     ),
                     36,
@@ -157,7 +157,7 @@ final class NoParameterWithContainerTypeDeclarationRuleTest extends Testing\Rule
                 ],
                 [
                     \sprintf(
-                        'Method __construct() in anonymous class has a parameter $container with a type declaration of %s, but containers should not be injected.',
+                        'Method __construct() in anonymous class has parameter $container with a type declaration of %s, but containers should not be injected.',
                         Test\Fixture\Methods\NoParameterWithContainerTypeDeclarationRule\InterfaceExtendingContainerInterface::class,
                     ),
                     43,

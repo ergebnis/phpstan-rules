@@ -218,7 +218,7 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
-                    'Method bar() of anonymous class is invoked with named argument for parameter $baz.',
+                    'Method bar() in anonymous class is invoked with named argument for parameter $baz.',
                     116,
                     $this->errorTip(),
                 ],
@@ -263,22 +263,22 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
-                    'Constructor of anonymous class is invoked with named argument for parameter $bar.',
+                    'Constructor in anonymous class is invoked with named argument for parameter $bar.',
                     172,
                     $this->errorTip(),
                 ],
                 [
-                    'Constructor of anonymous class is invoked with named argument for parameter $bar.',
+                    'Constructor in anonymous class is invoked with named argument for parameter $bar.',
                     174,
                     $this->errorTip(),
                 ],
                 [
-                    'Method create() of anonymous class is invoked with named argument for parameter $bar.',
+                    'Method create() in anonymous class is invoked with named argument for parameter $bar.',
                     176,
                     $this->errorTip(),
                 ],
                 [
-                    'Method create() of anonymous class is invoked with named argument for parameter $bar.',
+                    'Method create() in anonymous class is invoked with named argument for parameter $bar.',
                     178,
                     $this->errorTip(),
                 ],

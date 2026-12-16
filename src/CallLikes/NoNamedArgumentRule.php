@@ -190,7 +190,7 @@ final class NoNamedArgumentRule implements
 
                 if ($declaringClass->isAnonymous()) {
                     return \sprintf(
-                        'Method %s() of anonymous class',
+                        'Method %s() in anonymous class',
                         $methodName->toString(),
                     );
                 }
@@ -214,7 +214,7 @@ final class NoNamedArgumentRule implements
                 if ($className instanceof Node\Name) {
                     if (self::referencesAnonymousClass($className, $scope)) {
                         return \sprintf(
-                            'Method %s() of anonymous class',
+                            'Method %s() in anonymous class',
                             $methodName->toString(),
                         );
                     }
@@ -240,7 +240,7 @@ final class NoNamedArgumentRule implements
 
             if ($className instanceof Node\Name) {
                 if (self::referencesAnonymousClass($className, $scope)) {
-                    return 'Constructor of anonymous class';
+                    return 'Constructor in anonymous class';
                 }
 
                 return \sprintf(

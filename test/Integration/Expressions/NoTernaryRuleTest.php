@@ -49,17 +49,17 @@ final class NoTernaryRuleTest extends Testing\RuleTestCase
             self::phpFilesIn(__DIR__ . '/../../Fixture/Expressions/NoTernaryRule'),
             [
                 [
-                    'Ternary operator ? : should not be used.',
+                    'Ternary operator "? :" should not be used.',
                     15,
                     $this->errorTip(),
                 ],
                 [
-                    'Ternary operator ? : should not be used.',
+                    'Ternary operator "? :" should not be used.',
                     19,
                     $this->errorTip(),
                 ],
                 [
-                    'Ternary operator ? : should not be used.',
+                    'Ternary operator "? :" should not be used.',
                     19,
                     $this->errorTip(),
                 ],

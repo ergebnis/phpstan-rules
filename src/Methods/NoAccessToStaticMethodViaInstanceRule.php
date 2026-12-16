@@ -127,7 +127,7 @@ final class NoAccessToStaticMethodViaInstanceRule implements
         }
 
         $message = \sprintf(
-            'Static method %s() should be called via class name, not via instance.',
+            'Static method %s() is called via instance.',
             $node->name->toString(),
         );
 
