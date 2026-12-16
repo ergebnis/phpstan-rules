@@ -15,6 +15,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Added `Closures\NoReturnByReferenceRule`, which reports an error when a closure returns by reference ([#1230]), by [@localheinz]
 - Added `Constants\PrivateInFinalClassRule`, which reports an error when a constant in a `final` class is `protected` but could be `private` ([#1231]), by [@localheinz]
 - Added `ArrowFunctions\NoReturnByReferenceRule`, which reports an error when an arrow function returns by reference ([#1236]), by [@localheinz]
+- Added `Properties\PrivateInFinalClassRule`, which reports an error when a property in a `final` class is `protected` but could be `private` ([#1238]), by [@localheinz]
 
 ### Changed
 
@@ -936,6 +937,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1230]: https://github.com/ergebnis/phpstan-rules/pull/1230
 [#1231]: https://github.com/ergebnis/phpstan-rules/pull/1231
 [#1236]: https://github.com/ergebnis/phpstan-rules/pull/1236
+[#1238]: https://github.com/ergebnis/phpstan-rules/pull/1238
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

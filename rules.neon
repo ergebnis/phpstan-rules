@@ -81,6 +81,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.privateInFinalClass.enabled%
 	Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule:
 		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
+	Ergebnis\PHPStan\Rules\Properties\PrivateInFinalClassRule:
+		phpstan.rules.rule: %ergebnis.privateInFinalClass.enabled%
 	Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule:
 		phpstan.rules.rule: %ergebnis.noParameterWithNullableTypeDeclaration.enabled%
 	Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule:
@@ -378,6 +380,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Properties\PrivateInFinalClassRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule

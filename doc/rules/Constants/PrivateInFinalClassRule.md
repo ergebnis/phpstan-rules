@@ -56,3 +56,4 @@ parameters:
 💡 The `enabled` parameter for `privateInFinalClass` also enables or disables the following rules:
 
 - [`Methods\PrivateInFinalClassRule`](../../../doc/rules/Methods/PrivateInFinalClassRule.md)
+- [`Properties\PrivateInFinalClassRule`](../../../doc/rules/Properties/PrivateInFinalClassRule.md)
