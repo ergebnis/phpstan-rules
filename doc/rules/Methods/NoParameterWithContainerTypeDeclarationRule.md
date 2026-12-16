@@ -71,6 +71,7 @@ parameters:
 
 💡 The `enabled` parameter for `noParameterWithContainerTypeDeclaration` also enables or disables the following rules:
 
+- [`Closures\NoParameterWithContainerTypeDeclarationRule`](../../../doc/rules/Closures/NoParameterWithContainerTypeDeclarationRule.md)
 - [`Functions\NoParameterWithContainerTypeDeclarationRule`](../../../doc/rules/Functions/NoParameterWithContainerTypeDeclarationRule.md)
 
 ### `interfacesImplementedByContainers`
