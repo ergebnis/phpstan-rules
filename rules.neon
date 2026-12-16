@@ -29,6 +29,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noReturnByReference.enabled%
 	Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule:
 		phpstan.rules.rule: %ergebnis.noAccessToStaticMemberViaInstance.enabled%
+	Ergebnis\PHPStan\Rules\Constants\PrivateInFinalClassRule:
+		phpstan.rules.rule: %ergebnis.privateInFinalClass.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule:
 		phpstan.rules.rule: %ergebnis.noAssignByReference.enabled%
 	Ergebnis\PHPStan\Rules\Expressions\NoCompactRule:
@@ -291,6 +293,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Constants\PrivateInFinalClassRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule

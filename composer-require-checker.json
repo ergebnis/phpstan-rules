@@ -45,6 +45,7 @@
     "PhpParser\\Node\\Scalar\\LNumber",
     "PhpParser\\Node\\Stmt",
     "PhpParser\\Node\\Stmt\\Class_",
+    "PhpParser\\Node\\Stmt\\ClassConst",
     "PhpParser\\Node\\Stmt\\ClassMethod",
     "PhpParser\\Node\\Stmt\\Declare_",
     "PhpParser\\Node\\Stmt\\Expression",

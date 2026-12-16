@@ -61,6 +61,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullableTypeDeclarationRule`](#closuresnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule`](#closuresnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule`](#constantsnoaccesstoconstantviainstancerule)
+- [`Ergebnis\PHPStan\Rules\Constants\PrivateInFinalClassRule`](#constantsprivateinfinalclassrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule`](#expressionsnoassignbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoCompactRule`](#expressionsnocompactrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoErrorSuppressionRule`](#expressionsnoerrorsuppressionrule)
@@ -196,6 +197,12 @@ This rule reports an error when a closure [returns by reference](https://www.php
 This rule reports an error when a class constant is accessed via an instance, for example `$foo::BAR`, instead of via a class name, for example `Foo::BAR`, `self::BAR`, `static::BAR`, or `parent::BAR`. It does not report `$foo::class`, which returns the name of the class of an object.
 
 💡 Find out more in the rule documentation for [`Constants\NoAccessToConstantViaInstanceRule`](doc/rules/Constants/NoAccessToConstantViaInstanceRule.md).
+
+#### `Constants\PrivateInFinalClassRule`
+
+This rule reports an error when a constant in a `final` class is `protected` but could be `private`.
+
+💡 Find out more in the rule documentation for [`Constants\PrivateInFinalClassRule`](doc/rules/Constants/PrivateInFinalClassRule.md).
 
 ### Expressions
 
