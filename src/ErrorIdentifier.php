@@ -75,6 +75,11 @@ final class ErrorIdentifier
         return new self('noExtends');
     }
 
+    public static function noExtract(): self
+    {
+        return new self('noExtract');
+    }
+
     public static function noIsset(): self
     {
         return new self('noIsset');

@@ -66,6 +66,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Expressions\NoCompactRule`](#expressionsnocompactrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoErrorSuppressionRule`](#expressionsnoerrorsuppressionrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoEvalRule`](#expressionsnoevalrule)
+- [`Ergebnis\PHPStan\Rules\Expressions\NoExtractRule`](#expressionsnoextractrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoIssetRule`](#expressionsnoissetrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoTernaryRule`](#expressionsnoternaryrule)
 - [`Ergebnis\PHPStan\Rules\Files\DeclareStrictTypesRule`](#filesdeclarestricttypesrule)
@@ -230,6 +231,12 @@ This rule reports an error when [`@`](https://www.php.net/manual/en/language.ope
 This rule reports an error when the language construct [`eval()`](https://www.php.net/eval) is used.
 
 💡 Find out more in the rule documentation for [`Expressions\NoEvalRule`](doc/rules/Expressions/NoEvalRule.md).
+
+#### `Expressions\NoExtractRule`
+
+This rule reports an error when the function [`extract()`](https://www.php.net/extract) is used.
+
+💡 Find out more in the rule documentation for [`Expressions\NoExtractRule`](doc/rules/Expressions/NoExtractRule.md).
 
 #### `Expressions\NoIssetRule`
 
