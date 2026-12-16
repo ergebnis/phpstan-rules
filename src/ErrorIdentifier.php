@@ -85,6 +85,11 @@ final class ErrorIdentifier
         return new self('noGlobal');
     }
 
+    public static function noGoto(): self
+    {
+        return new self('noGoto');
+    }
+
     public static function noIsset(): self
     {
         return new self('noIsset');

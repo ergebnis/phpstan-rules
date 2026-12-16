@@ -91,6 +91,8 @@ conditionalTags:
 		phpstan.rules.rule: %ergebnis.noReturnByReference.enabled%
 	Ergebnis\PHPStan\Rules\Statements\NoGlobalRule:
 		phpstan.rules.rule: %ergebnis.noGlobal.enabled%
+	Ergebnis\PHPStan\Rules\Statements\NoGotoRule:
+		phpstan.rules.rule: %ergebnis.noGoto.enabled%
 	Ergebnis\PHPStan\Rules\Statements\NoSwitchRule:
 		phpstan.rules.rule: %ergebnis.noSwitch.enabled%
 
@@ -128,6 +130,8 @@ parameters:
 		noExtract:
 			enabled: %ergebnis.allRules%
 		noGlobal:
+			enabled: %ergebnis.allRules%
+		noGoto:
 			enabled: %ergebnis.allRules%
 		noIsset:
 			enabled: %ergebnis.allRules%
@@ -210,6 +214,9 @@ parametersSchema:
 			enabled: bool(),
 		])
 		noGlobal: structure([
+			enabled: bool(),
+		])
+		noGoto: structure([
 			enabled: bool(),
 		])
 		noIsset: structure([
@@ -409,6 +416,9 @@ services:
 
 	-
 		class: Ergebnis\PHPStan\Rules\Statements\NoGlobalRule
+
+	-
+		class: Ergebnis\PHPStan\Rules\Statements\NoGotoRule
 
 	-
 		class: Ergebnis\PHPStan\Rules\Statements\NoSwitchRule
