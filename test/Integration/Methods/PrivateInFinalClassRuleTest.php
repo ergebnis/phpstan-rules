@@ -58,6 +58,22 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
+                    \sprintf(
+                        'Method %s::method() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodExtendingClassExtendingClassWithSamePrivateMethod::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodExtendingClassWithSamePrivateMethod::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
                     'Method method() in anonymous class is protected, but since the containing class is final, it can be private.',
                     8,
                     $this->errorTip(),
