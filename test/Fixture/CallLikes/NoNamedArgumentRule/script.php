@@ -157,3 +157,28 @@ $className = ExampleClass::class;
 new $className();
 new $className(1);
 new $className(bar: 1);
+
+$anonymousClass = new class() {
+    public function __construct(int $bar = 0)
+    {
+    }
+
+    public static function create(int $bar): void
+    {
+    }
+
+    public function invoke(): void
+    {
+        new self(bar: 9000);
+
+        new static(bar: 9000);
+
+        self::create(bar: 9000);
+
+        static::create(bar: 9000);
+    }
+};
+
+$closureReferencingSelfWithoutClassScope = static function (): void {
+    self::create(bar: 9000);
+};

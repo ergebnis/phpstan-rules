@@ -19,6 +19,7 @@ For a full diff see [`2.19.0...main`][2.19.0...main].
 - Adjusted `Methods\NoParameterPassedByReferenceRule`, `Methods\NoParameterWithNullDefaultValueRule`, and `Methods\NoParameterWithNullableTypeDeclarationRule` to skip parameters that a parent class or an implemented interface declares the same way ([#1223]), by [@localheinz]
 - Adjusted `Methods\FinalInAbstractClassRule` to compare the name of the constructor case-insensitively ([#1224]), by [@localheinz]
 - Adjusted `Methods\NoParameterWithContainerTypeDeclarationRule` to inspect nullable, union, and intersection type declarations ([#1225]), by [@localheinz]
+- Adjusted `CallLikes\NoNamedArgumentRule` to report named arguments in nullsafe method calls once and to resolve `self`, `static`, and `parent` in error messages ([#1226]), by [@localheinz]
 
 ## [`2.19.0`][2.19.0]
 
@@ -919,6 +920,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1223]: https://github.com/ergebnis/phpstan-rules/pull/1223
 [#1224]: https://github.com/ergebnis/phpstan-rules/pull/1224
 [#1225]: https://github.com/ergebnis/phpstan-rules/pull/1225
+[#1226]: https://github.com/ergebnis/phpstan-rules/pull/1226
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

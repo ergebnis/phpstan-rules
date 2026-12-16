@@ -263,6 +263,31 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
+                    'Constructor of anonymous class is invoked with named argument for parameter $bar.',
+                    172,
+                    $this->errorTip(),
+                ],
+                [
+                    'Constructor of anonymous class is invoked with named argument for parameter $bar.',
+                    174,
+                    $this->errorTip(),
+                ],
+                [
+                    'Method create() of anonymous class is invoked with named argument for parameter $bar.',
+                    176,
+                    $this->errorTip(),
+                ],
+                [
+                    'Method create() of anonymous class is invoked with named argument for parameter $bar.',
+                    178,
+                    $this->errorTip(),
+                ],
+                [
+                    'Method self::create() is invoked with named argument for parameter $bar.',
+                    183,
+                    $this->errorTip(),
+                ],
+                [
                     'Method Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\UnknownClass::bar() is invoked with named argument for parameter $baz.',
                     11,
                     $this->errorTip(),
@@ -278,6 +303,70 @@ final class NoNamedArgumentRuleTest extends Testing\RuleTestCase
                 [
                     'Method bar() is invoked with named argument for parameter $baz.',
                     24,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constructor of %s is invoked with named argument for parameter $bar.',
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constructor of %s is invoked with named argument for parameter $bar.',
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
+                    ),
+                    13,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constructor of %s is invoked with named argument for parameter $bar.',
+                        Test\Fixture\CallLikes\NoNamedArgumentRule\ExampleClass::class,
+                    ),
+                    15,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::create() is invoked with named argument for parameter $bar.',
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
+                    ),
+                    17,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::create() is invoked with named argument for parameter $bar.',
+                        'Ergebnis\PHPStan\Rules\Test\Fixture\CallLikes\NoNamedArgumentRule\ClassReferencingItselfAndParentClass',
+                    ),
+                    19,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::create() is invoked with named argument for parameter $bar.',
+                        Test\Fixture\CallLikes\NoNamedArgumentRule\ExampleClass::class,
+                    ),
+                    21,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::bar() is invoked with named argument for parameter $baz.',
+                        Test\Fixture\CallLikes\NoNamedArgumentRule\ExampleClass::class,
+                    ),
+                    23,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::bar() is invoked with named argument for parameter $qux.',
+                        Test\Fixture\CallLikes\NoNamedArgumentRule\ExampleClass::class,
+                    ),
+                    23,
                     $this->errorTip(),
                 ],
             ],
