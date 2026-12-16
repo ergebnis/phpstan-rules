@@ -51,6 +51,54 @@ final class NoParameterPassedByReferenceTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\AbstractClassWithMethodWithTypedParameterExplicitlyPassedByReference::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\AbstractClassWithPrivateMethodWithParameterExplicitlyPassedByReference::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\ClassExtendingAbstractClassWithMethodWithoutParametersWithMethodWithParameterExplicitlyPassedByReference::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\ClassExtendingAbstractClassWithPrivateMethodWithParameterExplicitlyPassedByReference::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\ClassImplementingInterfaceWithoutMethodsWithMethodWithParameterExplicitlyPassedByReference::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
+                        Test\Fixture\Methods\NoParameterPassedByReferenceRule\ClassUsingTraitWithAbstractMethodWithParameterExplicitlyPassedByReference::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar that is passed by reference.',
                         Test\Fixture\Methods\NoParameterPassedByReferenceRule\ClassWithMethodWithTypedParameterExplicitlyPassedByReference::class,
                     ),
                     9,

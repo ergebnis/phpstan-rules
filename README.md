@@ -303,7 +303,7 @@ This rule reports an error when a method uses a nullable return type declaration
 
 #### `Methods\NoParameterPassedByReferenceRule`
 
-This rule reports an error when a method has a parameter that is [passed by reference](https://www.php.net/manual/en/language.references.pass.php).
+This rule reports an error when a method has a parameter that is [passed by reference](https://www.php.net/manual/en/language.references.pass.php), unless a parent class or an implemented interface declares the parameter as passed by reference as well. A method that implements an abstract method declared by a trait is still reported, because PHPStan does not report the abstract method of the trait itself.
 
 💡 Find out more in the rule documentation for [`Methods\NoParameterPassedByReferenceRule`](doc/rules/Methods/NoParameterPassedByReferenceRule.md).
 
@@ -315,13 +315,13 @@ This rule reports an error when a method has a type declaration for a known depe
 
 #### `Methods\NoParameterWithNullDefaultValueRule`
 
-This rule reports an error when a method has a parameter with `null` as default value.
+This rule reports an error when a method has a parameter with `null` as default value, unless a parent class or an implemented interface declares the parameter with `null` as default value as well. A method that implements an abstract method declared by a trait is still reported, because PHPStan does not report the abstract method of the trait itself.
 
 💡 Find out more in the rule documentation for [`Methods\NoParameterWithNullDefaultValueRule`](doc/rules/Methods/NoParameterWithNullDefaultValueRule.md).
 
 #### `Methods\NoParameterWithNullableTypeDeclarationRule`
 
-This rule reports an error when a method has a parameter with a nullable type declaration.
+This rule reports an error when a method has a parameter with a nullable type declaration, unless a parent class or an implemented interface declares the parameter with a nullable type declaration as well. A method that implements an abstract method declared by a trait is still reported, because PHPStan does not report the abstract method of the trait itself.
 
 💡 Find out more in the rule documentation for [`Methods\NoParameterWithNullableTypeDeclarationRule`](doc/rules/Methods/NoParameterWithNullableTypeDeclarationRule.md).
 

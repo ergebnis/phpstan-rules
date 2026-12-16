@@ -53,6 +53,78 @@ final class NoParameterWithNullDefaultValueRuleTest extends Testing\RuleTestCase
                 [
                     \sprintf(
                         'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\AbstractClassWithMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\AbstractClassWithPrivateMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassExtendingAbstractClassWithMethodWithParameterWithConstantDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassExtendingAbstractClassWithMethodWithParameterWithoutDefaultValueToBeOverridden::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassExtendingAbstractClassWithMethodWithoutParametersWithMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassExtendingAbstractClassWithPrivateMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassImplementingInterfaceWithMethodWithParameterWithNonNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassImplementingInterfaceWithoutMethodsWithMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
+                        Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassUsingTraitWithAbstractMethodWithParameterWithNullDefaultValue::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with null as default value.',
                         Test\Fixture\Methods\NoParameterWithNullDefaultValueRule\ClassWithMethodWithParameterWithNullDefaultValue::class,
                     ),
                     9,

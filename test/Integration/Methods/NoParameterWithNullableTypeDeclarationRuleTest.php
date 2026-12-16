@@ -53,6 +53,62 @@ final class NoParameterWithNullableTypeDeclarationRuleTest extends Testing\RuleT
                 [
                     \sprintf(
                         'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\AbstractClassWithMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\AbstractClassWithPrivateMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassExtendingAbstractClassWithMethodWithoutParametersWithMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassExtendingAbstractClassWithPrivateMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassImplementingInterfaceWithMethodWithParameterWithTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassImplementingInterfaceWithoutMethodsWithMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
+                        Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassUsingTraitWithAbstractMethodWithParameterWithNullableTypeDeclaration::class,
+                    ),
+                    11,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::foo() has parameter $bar with a nullable type declaration.',
                         Test\Fixture\Methods\NoParameterWithNullableTypeDeclarationRule\ClassWithMethodWithParameterWithNullableTypeDeclaration::class,
                     ),
                     9,
