@@ -87,6 +87,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Methods\NoReturnByReferenceRule`](#methodsnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Methods\PrivateInFinalClassRule`](#methodsprivateinfinalclassrule)
 - [`Ergebnis\PHPStan\Rules\Properties\NoAccessToStaticPropertyViaInstanceRule`](#propertiesnoaccesstostaticpropertyviainstancerule)
+- [`Ergebnis\PHPStan\Rules\Properties\PrivateInFinalClassRule`](#propertiesprivateinfinalclassrule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoParameterWithNullableTypeDeclarationRule`](#propertyhooksnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\PropertyHooks\NoReturnByReferenceRule`](#propertyhooksnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Statements\NoSwitchRule`](#statementsnoswitchrule)
@@ -365,6 +366,12 @@ This rule reports an error when a method in a `final` class is `protected` but c
 This rule reports an error when a static property is accessed via an instance, for example `$foo::$bar`, instead of via a class name, for example `Foo::$bar`, `self::$bar`, `static::$bar`, or `parent::$bar`.
 
 💡 Find out more in the rule documentation for [`Properties\NoAccessToStaticPropertyViaInstanceRule`](doc/rules/Properties/NoAccessToStaticPropertyViaInstanceRule.md).
+
+#### `Properties\PrivateInFinalClassRule`
+
+This rule reports an error when a property in a `final` class is `protected` but could be `private`.
+
+💡 Find out more in the rule documentation for [`Properties\PrivateInFinalClassRule`](doc/rules/Properties/PrivateInFinalClassRule.md).
 
 ### PropertyHooks
 
