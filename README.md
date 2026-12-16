@@ -57,6 +57,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Classes\PHPUnit\Framework\TestCaseWithSuffixRule`](#classesphpunitframeworktestcasewithsuffixrule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoNullableReturnTypeDeclarationRule`](#closuresnonullablereturntypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterPassedByReferenceRule`](#closuresnoparameterpassedbyreferencerule)
+- [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithContainerTypeDeclarationRule`](#closuresnoparameterwithcontainertypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullDefaultValueRule`](#closuresnoparameterwithnulldefaultvaluerule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoParameterWithNullableTypeDeclarationRule`](#closuresnoparameterwithnullabletypedeclarationrule)
 - [`Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule`](#closuresnoreturnbyreferencerule)
@@ -176,6 +177,12 @@ This rule reports an error when a closure uses a nullable return type declaratio
 This rule reports an error when a closure has a parameter that is [passed by reference](https://www.php.net/manual/en/language.references.pass.php).
 
 💡 Find out more in the rule documentation for [`Closures\NoParameterPassedByReferenceRule`](doc/rules/Closures/NoParameterPassedByReferenceRule.md).
+
+#### `Closures\NoParameterWithContainerTypeDeclarationRule`
+
+This rule reports an error when a closure has a parameter with a type declaration for a known dependency injection container or service locator.
+
+💡 Find out more in the rule documentation for [`Closures\NoParameterWithContainerTypeDeclarationRule`](doc/rules/Closures/NoParameterWithContainerTypeDeclarationRule.md).
 
 #### `Closures\NoParameterWithNullDefaultValueRule`
 

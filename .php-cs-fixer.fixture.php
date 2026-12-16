@@ -45,6 +45,7 @@ $finder = Finder::create()
         'CallLikes/NoNamedArgumentRule/ClassUsingInvokableClass.php',
         'CallLikes/NoNamedArgumentRule/script.php',
         'Closures/NoNullableReturnTypeDeclarationRule/script.php',
+        'Closures/NoParameterWithContainerTypeDeclarationRule/script.php',
         'Closures/NoParameterWithNullableTypeDeclarationRule/script.php',
         'Constants/PrivateInFinalClassRule/EnumWithProtectedConstant.php',
         'Constants/PrivateInFinalClassRule/FinalClassWithProtectedConstantFromTrait.php',
