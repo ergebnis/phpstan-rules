@@ -265,7 +265,7 @@ final class NoParameterWithContainerTypeDeclarationRule implements
     ): Rules\RuleError {
         if ($classReflection->isAnonymous()) {
             $message = \sprintf(
-                'Method %s() in anonymous class has a parameter $%s with a type declaration of %s, but containers should not be injected.',
+                'Method %s() in anonymous class has parameter $%s with a type declaration of %s, but containers should not be injected.',
                 $methodName,
                 $parameterName,
                 $classUsedInTypeDeclaration->getName(),
@@ -278,7 +278,7 @@ final class NoParameterWithContainerTypeDeclarationRule implements
         }
 
         $message = \sprintf(
-            'Method %s::%s() has a parameter $%s with a type declaration of %s, but containers should not be injected.',
+            'Method %s::%s() has parameter $%s with a type declaration of %s, but containers should not be injected.',
             $classReflection->getName(),
             $methodName,
             $parameterName,

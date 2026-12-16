@@ -49,7 +49,7 @@ final class NoErrorSuppressionRuleTest extends Testing\RuleTestCase
             self::phpFilesIn(__DIR__ . '/../../Fixture/Expressions/NoErrorSuppressionRule'),
             [
                 [
-                    'Error suppression via "@" should not be used.',
+                    'Error control operator "@" should not be used.',
                     9,
                     $this->errorTip(),
                 ],

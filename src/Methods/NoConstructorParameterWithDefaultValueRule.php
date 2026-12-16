@@ -139,7 +139,7 @@ final class NoConstructorParameterWithDefaultValueRule implements
             $parameterName = $variable->name;
 
             $message = \sprintf(
-                'Constructor in %s has parameter $%s with default value.',
+                'Constructor of %s has parameter $%s with default value.',
                 $className,
                 $parameterName,
             );

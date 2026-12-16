@@ -109,7 +109,7 @@ final class NoAccessToStaticPropertyViaInstanceRule implements
         }
 
         $message = \sprintf(
-            'Static property $%s should be accessed via class name, not via instance.',
+            'Static property $%s is accessed via instance.',
             $node->name->toString(),
         );
 

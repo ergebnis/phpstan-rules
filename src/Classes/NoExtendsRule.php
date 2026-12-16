@@ -134,7 +134,7 @@ final class NoExtendsRule implements
 
         if (!isset($node->namespacedName)) {
             $message = \sprintf(
-                'Anonymous class is not allowed to extend "%s".',
+                'Anonymous class is not allowed to extend %s.',
                 $extendedClassName,
             );
 
@@ -149,7 +149,7 @@ final class NoExtendsRule implements
         $extendingClassName = $node->namespacedName->toString();
 
         $message = \sprintf(
-            'Class "%s" is not allowed to extend "%s".',
+            'Class %s is not allowed to extend %s.',
             $extendingClassName,
             $extendedClassName,
         );

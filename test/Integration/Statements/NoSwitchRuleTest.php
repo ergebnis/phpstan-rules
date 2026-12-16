@@ -49,17 +49,17 @@ final class NoSwitchRuleTest extends Testing\RuleTestCase
             self::phpFilesIn(__DIR__ . '/../../Fixture/Statements/NoSwitchRule'),
             [
                 [
-                    'Control structures using switch should not be used.',
+                    'Control structure switch should not be used.',
                     7,
                     $this->errorTip(),
                 ],
                 [
-                    'Control structures using switch should not be used.',
+                    'Control structure switch should not be used.',
                     15,
                     $this->errorTip(),
                 ],
                 [
-                    'Control structures using switch should not be used.',
+                    'Control structure switch should not be used.',
                     23,
                     $this->errorTip(),
                 ],

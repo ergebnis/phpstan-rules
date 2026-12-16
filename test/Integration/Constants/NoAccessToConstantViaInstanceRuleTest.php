@@ -49,37 +49,37 @@ final class NoAccessToConstantViaInstanceRuleTest extends Testing\RuleTestCase
             self::phpFilesIn(__DIR__ . '/../../Fixture/Constants/NoAccessToConstantViaInstanceRule'),
             [
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     7,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     9,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     12,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant QUX should be accessed via class name, not via instance.',
+                    'Constant QUX is accessed via instance.',
                     12,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     13,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     14,
                     $this->errorTip(),
                 ],
                 [
-                    'Constant BAZ should be accessed via class name, not via instance.',
+                    'Constant BAZ is accessed via instance.',
                     15,
                     $this->errorTip(),
                 ],
