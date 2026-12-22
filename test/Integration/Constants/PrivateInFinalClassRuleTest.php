@@ -14,12 +14,14 @@ declare(strict_types=1);
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Constants;
 
 use Ergebnis\PHPStan\Rules\Constants;
+use Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
 
 /**
  * @covers \Ergebnis\PHPStan\Rules\Constants\PrivateInFinalClassRule
+ * @covers \Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSampleList
@@ -110,6 +112,30 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
+                    \sprintf(
+                        'Constant %s::CONSTANT_ACCESSED_ON_SELF is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    13,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constant %s::CONSTANT_NOT_ACCESSED is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    14,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constant %s::CONSTANT_ACCESSED_IN_ANONYMOUS_CLASS is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    16,
+                    $this->errorTip(),
+                ],
+                [
                     'Constant CONSTANT in anonymous class is protected, but since the containing class is final, it can be private.',
                     8,
                     $this->errorTip(),
@@ -118,8 +144,50 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
         );
     }
 
+    public function testPrivateInFinalClassRuleWhenParentClassIsNotAnalyzed(): void
+    {
+        $this->analyse(
+            [
+                __DIR__ . '/../../Fixture/Constants/PrivateInFinalClassRule/FinalClassWithProtectedConstantsExtendingClassAccessingConstants.php',
+            ],
+            [
+                [
+                    \sprintf(
+                        'Constant %s::CONSTANT_ACCESSED_ON_SELF is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    13,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constant %s::CONSTANT_NOT_ACCESSED is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    14,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Constant %s::CONSTANT_ACCESSED_IN_ANONYMOUS_CLASS is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Constants\PrivateInFinalClassRule\FinalClassWithProtectedConstantsExtendingClassAccessingConstants::class,
+                    ),
+                    16,
+                    $this->errorTip(),
+                ],
+            ],
+        );
+    }
+
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [
+            __DIR__ . '/../../../rules.neon',
+        ];
+    }
+
     protected function getRule(): Rules\Rule
     {
-        return new Constants\PrivateInFinalClassRule();
+        return new Constants\PrivateInFinalClassRule(self::getContainer()->getByType(ParentClassAccessAnalyzer::class));
     }
 }

@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Methods;
 
 use Ergebnis\PHPStan\Rules\Methods;
+use Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
@@ -21,6 +22,7 @@ use PHPStan\Type;
 
 /**
  * @covers \Ergebnis\PHPStan\Rules\Methods\PrivateInFinalClassRule
+ * @covers \Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSampleList
@@ -74,6 +76,62 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
+                    \sprintf(
+                        'Method %s::__construct() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedConstructorExtendingClassInstantiatingOtherClass::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::__construct() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedConstructorExtendingClassInstantiatingSelf::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::method() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodExtendingBuiltinClass::class,
+                    ),
+                    9,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::methodInvokedOnSelf() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    41,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::privateMethodInvokedOnInstance() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    45,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::methodNotInvoked() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    49,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::methodInvokedInAnonymousClass() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    61,
+                    $this->errorTip(),
+                ],
+                [
                     'Method method() in anonymous class is protected, but since the containing class is final, it can be private.',
                     8,
                     $this->errorTip(),
@@ -82,10 +140,63 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
         );
     }
 
+    public function testPrivateInFinalClassRuleWhenParentClassIsNotAnalyzed(): void
+    {
+        $this->analyse(
+            [
+                __DIR__ . '/../../Fixture/Methods/PrivateInFinalClassRule/FinalClassWithProtectedMethodsExtendingClassInvokingMethods.php',
+            ],
+            [
+                [
+                    \sprintf(
+                        'Method %s::methodInvokedOnSelf() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    41,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::privateMethodInvokedOnInstance() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    45,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::methodNotInvoked() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    49,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Method %s::methodInvokedInAnonymousClass() is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Methods\PrivateInFinalClassRule\FinalClassWithProtectedMethodsExtendingClassInvokingMethods::class,
+                    ),
+                    61,
+                    $this->errorTip(),
+                ],
+            ],
+        );
+    }
+
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [
+            __DIR__ . '/../../../rules.neon',
+        ];
+    }
+
     protected function getRule(): Rules\Rule
     {
         $fileTypeMapper = self::getContainer()->getByType(Type\FileTypeMapper::class);
 
-        return new Methods\PrivateInFinalClassRule($fileTypeMapper);
+        return new Methods\PrivateInFinalClassRule(
+            $fileTypeMapper,
+            self::getContainer()->getByType(ParentClassAccessAnalyzer::class),
+        );
     }
 }
