@@ -71,7 +71,7 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-main": "2.20-dev"
+      "dev-main": "2.21-dev"
     },
     "phpstan": {
       "includes": [
