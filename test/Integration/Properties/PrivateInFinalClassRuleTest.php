@@ -13,12 +13,14 @@ declare(strict_types=1);
 
 namespace Ergebnis\PHPStan\Rules\Test\Integration\Properties;
 
+use Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer;
 use Ergebnis\PHPStan\Rules\Properties;
 use Ergebnis\PHPStan\Rules\Test;
 use PHPStan\Rules;
 use PHPStan\Testing;
 
 /**
+ * @covers \Ergebnis\PHPStan\Rules\ParentClassAccessAnalyzer
  * @covers \Ergebnis\PHPStan\Rules\Properties\PrivateInFinalClassRule
  *
  * @uses \Ergebnis\PHPStan\Rules\Documentation\CodeSample
@@ -105,6 +107,38 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
                     $this->errorTip(),
                 ],
                 [
+                    \sprintf(
+                        'Property %s::$propertyAccessedOnSelf is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    14,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$privatePropertyAccessedOnInstance is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    15,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$propertyNotAccessed is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    16,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$propertyAccessedInAnonymousClass is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    19,
+                    $this->errorTip(),
+                ],
+                [
                     'Property $property in anonymous class is protected, but since the containing class is final, it can be private.',
                     8,
                     $this->errorTip(),
@@ -113,8 +147,58 @@ final class PrivateInFinalClassRuleTest extends Testing\RuleTestCase
         );
     }
 
+    public function testPrivateInFinalClassRuleWhenParentClassIsNotAnalyzed(): void
+    {
+        $this->analyse(
+            [
+                __DIR__ . '/../../Fixture/Properties/PrivateInFinalClassRule/FinalClassWithProtectedPropertiesExtendingClassAccessingProperties.php',
+            ],
+            [
+                [
+                    \sprintf(
+                        'Property %s::$propertyAccessedOnSelf is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    14,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$privatePropertyAccessedOnInstance is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    15,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$propertyNotAccessed is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    16,
+                    $this->errorTip(),
+                ],
+                [
+                    \sprintf(
+                        'Property %s::$propertyAccessedInAnonymousClass is protected, but since the containing class is final, it can be private.',
+                        Test\Fixture\Properties\PrivateInFinalClassRule\FinalClassWithProtectedPropertiesExtendingClassAccessingProperties::class,
+                    ),
+                    19,
+                    $this->errorTip(),
+                ],
+            ],
+        );
+    }
+
+    public static function getAdditionalConfigFiles(): array
+    {
+        return [
+            __DIR__ . '/../../../rules.neon',
+        ];
+    }
+
     protected function getRule(): Rules\Rule
     {
-        return new Properties\PrivateInFinalClassRule();
+        return new Properties\PrivateInFinalClassRule(self::getContainer()->getByType(ParentClassAccessAnalyzer::class));
     }
 }

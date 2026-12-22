@@ -68,6 +68,8 @@ $finder = Finder::create()
         'Methods/NoParameterWithNullableTypeDeclarationRule/ClassWithMethodWithParameterWithNullableUnionTypeDeclaration.php',
         'Methods/NoParameterWithNullableTypeDeclarationRule/InterfaceWithMethodWithParameterWithNullableUnionTypeDeclaration.php',
         'Methods/NoParameterWithNullableTypeDeclarationRule/script.php',
+        'Methods/PrivateInFinalClassRule/AbstractClassInvokingMethods.php',
+        'Properties/PrivateInFinalClassRule/AbstractClassAccessingProperties.php',
         'Properties/PrivateInFinalClassRule/FinalClassWithProtectedPromotedProperty.php',
         'Properties/PrivateInFinalClassRule/FinalClassWithProtectedPropertiesInSingleStatement.php',
         'PropertyHooks/',
