@@ -90,7 +90,7 @@ final class CodeSampleTest extends Testing\RuleTestCase
         );
 
         $autoloader = static function (string $className) use ($file, $namespace): void {
-            if (0 !== \mb_strpos($className, \sprintf('%s\\', $namespace))) {
+            if (0 !== \strpos($className, \sprintf('%s\\', $namespace))) {
                 return;
             }
 
@@ -116,7 +116,7 @@ final class CodeSampleTest extends Testing\RuleTestCase
                 return false;
             }
 
-            return 0 === \mb_strpos(
+            return 0 === \strpos(
                 $identifier,
                 'ergebnis.',
             );
@@ -232,7 +232,7 @@ final class CodeSampleTest extends Testing\RuleTestCase
                 \str_replace(
                     '/',
                     '\\',
-                    \mb_substr(
+                    \substr(
                         $fileInfo->getRelativePathname(),
                         0,
                         -4,

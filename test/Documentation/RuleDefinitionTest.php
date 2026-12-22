@@ -59,7 +59,7 @@ final class RuleDefinitionTest extends Framework\TestCase
     {
         $configurationKeys = self::configurationKeys();
 
-        $bitCount = \mb_strlen(\decbin(\count($configurationKeys) - 1));
+        $bitCount = \strlen(\decbin(\count($configurationKeys) - 1));
 
         foreach (\range(0, $bitCount - 1) as $bit) {
             $configuration = [];
@@ -180,7 +180,7 @@ final class RuleDefinitionTest extends Framework\TestCase
                 \str_replace(
                     '/',
                     '\\',
-                    \mb_substr(
+                    \substr(
                         $fileInfo->getRelativePathname(),
                         0,
                         -4,
@@ -244,7 +244,7 @@ final class RuleDefinitionTest extends Framework\TestCase
 
             $ruleClassName = \get_class($rule);
 
-            if (0 !== \mb_strpos($ruleClassName, self::NAMESPACE_PREFIX)) {
+            if (0 !== \strpos($ruleClassName, self::NAMESPACE_PREFIX)) {
                 continue;
             }
 
