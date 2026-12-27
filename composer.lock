@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "51781317aa4a896f3c4842787370c20f",
+    "content-hash": "ef756ee244409be5e3d4aed9f6145d65",
     "packages": [
         {
             "name": "ergebnis/version",
@@ -2511,22 +2511,22 @@
         },
         {
             "name": "ergebnis/rector-config",
-            "version": "0.7.0",
+            "version": "0.8.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ergebnis/rector-config.git",
-                "reference": "882b113b96f72eb7a942e0f0e83ce3957aa114ef"
+                "reference": "c4c8082e29133696c338a4b86449f4d1499b6702"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ergebnis/rector-config/zipball/882b113b96f72eb7a942e0f0e83ce3957aa114ef",
-                "reference": "882b113b96f72eb7a942e0f0e83ce3957aa114ef",
+                "url": "https://api.github.com/repos/ergebnis/rector-config/zipball/c4c8082e29133696c338a4b86449f4d1499b6702",
+                "reference": "c4c8082e29133696c338a4b86449f4d1499b6702",
                 "shasum": ""
             },
             "require": {
                 "ergebnis/rector-rules": "~1.22.2",
                 "php": "~7.4.0 || ~8.0.0 || ~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0",
-                "rector/rector": "~2.9.5"
+                "rector/rector": "~2.9.7"
             },
             "require-dev": {
                 "ergebnis/composer-normalize": "^2.59.0",
@@ -2549,7 +2549,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "0.7-dev"
+                    "dev-main": "0.8-dev"
                 },
                 "composer-normalize": {
                     "indent-size": 2,
@@ -2579,7 +2579,7 @@
                 "security": "https://github.com/ergebnis/rector-config/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/rector-config"
             },
-            "time": "2026-12-14T09:00:50+00:00"
+            "time": "2026-12-24T10:24:08+00:00"
         },
         {
             "name": "ergebnis/rector-rules",
