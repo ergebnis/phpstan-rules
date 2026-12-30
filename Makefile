@@ -13,8 +13,8 @@ coding-standards: vendor ## Lints YAML files with yamllint, normalizes composer.
 	vendor/bin/php-cs-fixer fix --config=.php-cs-fixer.fixture.php --diff --show-progress=dots --verbose
 
 .PHONY: dependency-analysis
-dependency-analysis: phive vendor ## Runs a dependency analysis with maglnet/composer-require-checker
-	.phive/composer-require-checker check --config-file=$(shell pwd)/composer-require-checker.json --verbose
+dependency-analysis: vendor ## Runs a dependency analysis with shipmonk/composer-dependency-analyser
+	vendor/bin/composer-dependency-analyser --config=composer-dependency-analyser.php --verbose
 
 .PHONY: documentation
 documentation: vendor ## Generates rule documentation from rule definitions
@@ -23,10 +23,6 @@ documentation: vendor ## Generates rule documentation from rule definitions
 .PHONY: help
 help: ## Displays this list of targets with descriptions
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[32m%-30s\033[0m %s\n", $$1, $$2}'
-
-.PHONY: phive
-phive: .phive ## Installs dependencies with phive
-	PHIVE_HOME=.build/phive phive install --trust-gpg-keys 0x033E5F8D801A2F8D
 
 .PHONY: refactoring
 refactoring: vendor ## Runs automated refactoring with rector/rector
