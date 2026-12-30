@@ -23,6 +23,7 @@ parameters:
 		- test/
 		- .php-cs-fixer.fixture.php
 		- .php-cs-fixer.php
+		- composer-dependency-analyser.php
 
 	tmpDir: .build/phpstan/
 
