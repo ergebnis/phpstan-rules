@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`2.21.0...main`][2.21.0...main].
 
+### Added
+
+- Added `Expressions\NoAssertRule`, which reports an error when the function `assert()` is used ([#1260]), by [@localheinz]
+
 ## [`2.21.0`][2.21.0]
 
 For a full diff see [`2.20.0...2.21.0`][2.20.0...2.21.0].
@@ -974,6 +978,7 @@ For a full diff see [`362c7ea...0.1.0`][362c7ea...0.1.0].
 [#1243]: https://github.com/ergebnis/phpstan-rules/pull/1243
 [#1246]: https://github.com/ergebnis/phpstan-rules/pull/1246
 [#1249]: https://github.com/ergebnis/phpstan-rules/pull/1249
+[#1260]: https://github.com/ergebnis/phpstan-rules/pull/1260
 
 [@alfredbez]: https://github.com/alfredbez
 [@cosmastech]: https://github.com/cosmastech

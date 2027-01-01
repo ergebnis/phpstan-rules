@@ -45,6 +45,11 @@ final class ErrorIdentifier
         return new self('invokeParentHookMethod');
     }
 
+    public static function noAssert(): self
+    {
+        return new self('noAssert');
+    }
+
     public static function noCompact(): self
     {
         return new self('noCompact');

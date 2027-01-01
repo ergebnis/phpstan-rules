@@ -63,6 +63,7 @@ This package provides the following rules for use with [`phpstan/phpstan`](https
 - [`Ergebnis\PHPStan\Rules\Closures\NoReturnByReferenceRule`](#closuresnoreturnbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Constants\NoAccessToConstantViaInstanceRule`](#constantsnoaccesstoconstantviainstancerule)
 - [`Ergebnis\PHPStan\Rules\Constants\PrivateInFinalClassRule`](#constantsprivateinfinalclassrule)
+- [`Ergebnis\PHPStan\Rules\Expressions\NoAssertRule`](#expressionsnoassertrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoAssignByReferenceRule`](#expressionsnoassignbyreferencerule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoCompactRule`](#expressionsnocompactrule)
 - [`Ergebnis\PHPStan\Rules\Expressions\NoErrorSuppressionRule`](#expressionsnoerrorsuppressionrule)
@@ -223,6 +224,12 @@ This rule reports an error when a constant in a `final` class is `protected` but
 💡 Find out more in the rule documentation for [`Constants\PrivateInFinalClassRule`](doc/rules/Constants/PrivateInFinalClassRule.md).
 
 ### Expressions
+
+#### `Expressions\NoAssertRule`
+
+This rule reports an error when the function [`assert()`](https://www.php.net/assert) is used.
+
+💡 Find out more in the rule documentation for [`Expressions\NoAssertRule`](doc/rules/Expressions/NoAssertRule.md).
 
 #### `Expressions\NoAssignByReferenceRule`
 
