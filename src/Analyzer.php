@@ -25,8 +25,8 @@ use PHPStan\Reflection;
 final class Analyzer
 {
     private const DOCTRINE_ANNOTATION_NAMES = [
-        '@Doctrine\\ORM\\Mapping\\Entity',
-        '@Doctrine\\ORM\\Mapping\\MappedSuperclass',
+        '@' . ORM\Mapping\Entity::class,
+        '@' . ORM\Mapping\MappedSuperclass::class,
         '@Entity',
         '@MappedSuperclass',
         '@ORM\\Entity',

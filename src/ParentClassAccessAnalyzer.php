@@ -206,10 +206,11 @@ final class ParentClassAccessAnalyzer
     {
         $fileName = $classReflection->getFileName();
 
-        if (
-            $classReflection->isBuiltin()
-            || !\is_string($fileName)
-        ) {
+        if ($classReflection->isBuiltin()) {
+            return [];
+        }
+
+        if (!\is_string($fileName)) {
             return [];
         }
 

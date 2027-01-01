@@ -387,10 +387,18 @@ require_once __DIR__ . '/../vendor/autoload.php';
             $value,
             string $indentation
         ): array {
-            if (
-                !\is_array($value)
-                || [] === $value
-            ) {
+            if (!\is_array($value)) {
+                return [
+                    \sprintf(
+                        '%s%s: %s',
+                        $indentation,
+                        $key,
+                        self::inlineNeonValue($value),
+                    ),
+                ];
+            }
+
+            if ([] === $value) {
                 return [
                     \sprintf(
                         '%s%s: %s',
@@ -540,10 +548,16 @@ require_once __DIR__ . '/../vendor/autoload.php';
                 $endMarker,
             );
 
-            if (
-                false === $beginPosition
-                || false === $endPosition
-            ) {
+            if (false === $beginPosition) {
+                throw new \RuntimeException(\sprintf(
+                    'Could not find markers "%s" and "%s" in "%s".',
+                    $beginMarker,
+                    $endMarker,
+                    $readmePath,
+                ));
+            }
+
+            if (false === $endPosition) {
                 throw new \RuntimeException(\sprintf(
                     'Could not find markers "%s" and "%s" in "%s".',
                     $beginMarker,
