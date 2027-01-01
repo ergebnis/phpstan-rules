@@ -43,7 +43,7 @@ final class TestCaseWithSuffixRule implements
 
         $this->ruleDefinition = Documentation\RuleDefinition::create(
             Documentation\ConfigurationKey::fromString('testCaseWithSuffix'),
-            Documentation\Description::fromString('This rule reports an error when a concrete class is a sub-class of `PHPUnit\\Framework\\TestCase` but does not have a `Test` suffix.'),
+            Documentation\Description::fromString('This rule reports an error when a concrete class is a sub-class of `' . Framework\TestCase::class . '` but does not have a `Test` suffix.'),
             Documentation\Rationale::fromString('By default, PHPUnit only runs tests from files whose names end with `Test.php`, and the suffix tells readers which classes are tests.'),
             Documentation\Tip::fromString('Add the `Test` suffix to the name of the class.'),
             Documentation\ParameterList::create(),

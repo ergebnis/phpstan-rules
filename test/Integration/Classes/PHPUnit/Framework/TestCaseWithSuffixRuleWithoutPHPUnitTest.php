@@ -71,7 +71,7 @@ final class TestCaseWithSuffixRuleWithoutPHPUnitTest extends Testing\RuleTestCas
             ->method('getClass')
             ->willReturnCallback(static function (string $className) use ($reflectionProvider): Reflection\ClassReflection {
                 if (Framework\TestCase::class === $className) {
-                    throw new \LogicException('PHPUnit\\Framework\\TestCase must not be looked up when it does not exist.');
+                    throw new \LogicException(Framework\TestCase::class . ' must not be looked up when it does not exist.');
                 }
 
                 return $reflectionProvider->getClass($className);
