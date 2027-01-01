@@ -56,6 +56,13 @@ final class ErrorIdentifierTest extends Framework\TestCase
         self::assertSame('ergebnis.noAccessToStaticMemberViaInstance', $errorIdentifier->toString());
     }
 
+    public function testNoAssertReturnsErrorIdentifier(): void
+    {
+        $errorIdentifier = ErrorIdentifier::noAssert();
+
+        self::assertSame('ergebnis.noAssert', $errorIdentifier->toString());
+    }
+
     public function testNoAssignByReferenceReturnsErrorIdentifier(): void
     {
         $errorIdentifier = ErrorIdentifier::noAssignByReference();
