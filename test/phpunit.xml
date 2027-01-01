@@ -33,7 +33,7 @@
         <extension class="Ergebnis\PHPUnit\SlowTestDetector\Extension"/>
     </extensions>
     <php>
-        <ini name="memory_limit" value="-1"/>
+        <ini name="memory_limit" value="512M"/>
     </php>
     <testsuites>
         <testsuite name="documentation">
