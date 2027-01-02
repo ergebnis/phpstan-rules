@@ -10,6 +10,7 @@ ClassWithStaticMethod::bar();
 
 /** @var class-string<ClassWithStaticMethod> $className */
 $className = ClassWithStaticMethod::class;
+
 $className::bar();
 
 $instance::bar();
