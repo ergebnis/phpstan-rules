@@ -65,7 +65,7 @@ final class NoAccessToStaticMethodViaInstanceRuleTest extends Testing\RuleTestCa
                 ],
                 [
                     'Static method bar() is called via instance.',
-                    15,
+                    16,
                     $this->errorTip(),
                 ],
                 [

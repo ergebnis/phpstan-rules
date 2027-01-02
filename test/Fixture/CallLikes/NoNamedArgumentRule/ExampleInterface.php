@@ -8,7 +8,10 @@ interface ExampleInterface
 {
     public function __construct($bar = null);
 
-    public function bar($baz, $qux): void;
+    public function bar(
+        $baz,
+        $qux
+    ): void;
 
     public static function create($bar = null): self;
 }

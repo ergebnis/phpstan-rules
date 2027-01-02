@@ -8,7 +8,10 @@ abstract class AbstractClass
 {
     abstract public function __construct($bar = null);
 
-    abstract public function bar($baz, $qux): void;
+    abstract public function bar(
+        $baz,
+        $qux
+    ): void;
 
     abstract public static function create($bar = null): self;
 }
