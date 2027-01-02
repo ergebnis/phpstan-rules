@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "007552bdfe1d77463e22d2f25350ebba",
+    "content-hash": "4dd66501d3f6aea1c92850742af0e2a3",
     "packages": [
         {
             "name": "ergebnis/version",
@@ -2363,16 +2363,16 @@
         },
         {
             "name": "ergebnis/php-cs-fixer-config",
-            "version": "7.0.0",
+            "version": "7.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ergebnis/php-cs-fixer-config.git",
-                "reference": "f38623246b5e0f0bdb73f8d47dbe176e9b12aa67"
+                "reference": "66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ergebnis/php-cs-fixer-config/zipball/f38623246b5e0f0bdb73f8d47dbe176e9b12aa67",
-                "reference": "f38623246b5e0f0bdb73f8d47dbe176e9b12aa67",
+                "url": "https://api.github.com/repos/ergebnis/php-cs-fixer-config/zipball/66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b",
+                "reference": "66e1598e8d2fdb5f6bfd0e75c2ceb24fa477bc5b",
                 "shasum": ""
             },
             "require": {
@@ -2434,7 +2434,7 @@
                 "security": "https://github.com/ergebnis/php-cs-fixer-config/blob/main/.github/SECURITY.md",
                 "source": "https://github.com/ergebnis/php-cs-fixer-config"
             },
-            "time": "2027-01-02T04:59:54+00:00"
+            "time": "2027-01-02T09:34:30+00:00"
         },
         {
             "name": "ergebnis/phpunit-slow-test-detector",
